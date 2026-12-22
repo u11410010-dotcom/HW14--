@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地球物理通論 · 期末報告｜從地震波到重力場</title>
+<meta name="description" content="地球物理通論期末報告：整理一學期的課程、三場演講、兩場實驗、互動實作與 AI 工作流。報告人：彭可安（臺北市立大學）。">
+<meta name="theme-color" content="#060b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cpath d='M6 34h12l6-16 9 30 8-22 5 8h12' fill='none' stroke='%2343d9c6' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#060b16; --bg2:#0a1326; --panel:rgba(15,28,52,.72); --panel2:rgba(20,36,66,.55);
+  --line:rgba(126,166,226,.18); --line2:rgba(126,166,226,.30);
+  --text:#e9f0fb; --muted:#9fb2cf; --dim:#7387a6;
+  --teal:#43d9c6; --amber:#ffc857; --coral:#ff7a8a; --violet:#9aa7ff; --blue:#4ea8ff; --green:#6ee7a8;
+  --mono:ui-monospace,Consolas,"Cascadia Mono","Courier New",monospace;
+  --sans:"Segoe UI","Microsoft JhengHei","Noto Sans TC","PingFang TC",system-ui,sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color:var(--text);font-family:var(--sans);line-height:1.75;font-size:16.5px;
+  background:
+    radial-gradient(1100px 620px at 12% -6%, rgba(67,217,198,.13), transparent 60%),
+    radial-gradient(900px 560px at 92% 8%, rgba(78,168,255,.14), transparent 62%),
+    radial-gradient(900px 700px at 50% 110%, rgba(154,167,255,.10), transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:linear-gradient(rgba(120,160,220,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.055) 1px,transparent 1px);
+  background-size:46px 46px; mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 78%);
+}
+main,footer,.topbar,#hud{position:relative;z-index:1}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+p{margin:0 0 .9em}
+h1,h2,h3,h4{line-height:1.28;margin:0;letter-spacing:.01em}
+ul{margin:.2em 0 .2em;padding-left:1.15em}
+li{margin:.22em 0}
+strong{color:#fff;font-weight:700}
+sup,sub{font-size:.72em;line-height:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.nowrap{white-space:nowrap}
+
+/* ---------- progress + topbar ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--teal),var(--blue),var(--violet));box-shadow:0 0 14px rgba(67,217,198,.7);transition:width .08s linear}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(6,11,22,.78);border-bottom:1px solid var(--line);transition:transform .3s ease}
+.topbar .inner{max-width:1240px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;white-space:nowrap;letter-spacing:.02em}
+.brand:hover{text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none}
+.brand small{display:block;font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.12em}
+.navlinks{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:var(--muted);font-size:.86rem;padding:6px 10px;border-radius:999px;white-space:nowrap;transition:.2s}
+.navlinks a:hover{color:#fff;background:rgba(126,166,226,.12);text-decoration:none}
+.navlinks a.active{color:#06121a;background:var(--teal);font-weight:700}
+.present-btn{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(67,217,198,.5);background:rgba(67,217,198,.12);color:var(--teal);font:inherit;font-size:.86rem;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.present-btn:hover{background:var(--teal);color:#06121a}
+
+/* ---------- buttons, chips ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;text-decoration:none}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-p{background:linear-gradient(135deg,var(--teal),#4ea8ff);color:#04121b;box-shadow:0 10px 30px rgba(67,217,198,.28)}
+.btn-g{border-color:var(--line2);color:var(--text);background:rgba(126,166,226,.08)}
+.btn-g:hover{background:rgba(126,166,226,.18)}
+.btn-sm{padding:8px 15px;font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line2);background:rgba(126,166,226,.07);color:var(--muted);font:inherit;font-size:.84rem;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.chip:hover{color:#fff;border-color:rgba(67,217,198,.6)}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#04121b}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:rgba(126,166,226,.07);white-space:nowrap}
+.tag.t-course{color:#8fc7ff;border-color:rgba(78,168,255,.4);background:rgba(78,168,255,.1)}
+.tag.t-talk{color:#ffd98a;border-color:rgba(255,200,87,.42);background:rgba(255,200,87,.1)}
+.tag.t-lab{color:#7defe2;border-color:rgba(67,217,198,.45);background:rgba(67,217,198,.1)}
+.tag.t-hw{color:#c3c9ff;border-color:rgba(154,167,255,.45);background:rgba(154,167,255,.1)}
+.tag.t-exam{color:#ffa6b3;border-color:rgba(255,122,138,.45);background:rgba(255,122,138,.1)}
+.tag.t-future{color:#a7f3c6;border-color:rgba(110,231,168,.45);background:rgba(110,231,168,.1)}
+
+/* ---------- hero ---------- */
+.hero{padding:54px 0 36px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:14px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--teal);border-radius:2px}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.7rem);font-weight:900;letter-spacing:.015em;line-height:1.14;margin-bottom:12px}
+.grad{background:linear-gradient(100deg,var(--teal) 5%,#6fc3ff 45%,var(--violet) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(1.1rem,1.9vw,1.42rem);font-weight:700;color:#dbe6f8;margin-bottom:14px}
+.hero .lead{color:var(--muted);max-width:36em;margin-bottom:20px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hstat{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px}
+.hstat b{display:block;font-size:1.55rem;font-weight:800;color:#fff;line-height:1.2}
+.hstat span{font-size:.78rem;color:var(--muted)}
+.video-frame{position:relative;border-radius:22px;border:1px solid var(--line2);background:#03070f;aspect-ratio:16/9;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(67,217,198,.08) inset}
+.video-frame iframe,.video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+.video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,rgba(67,217,198,.16),transparent 60%),linear-gradient(160deg,#0b1730,#050a14);color:var(--muted)}
+.video-placeholder strong{font-size:1.15rem;color:#fff}
+.play-ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),#4ea8ff);color:#04121b;font-size:1.5rem;box-shadow:0 12px 30px rgba(67,217,198,.35);padding-left:4px}
+.video-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.src-badge{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(67,217,198,.12);border:1px solid rgba(67,217,198,.4);color:var(--teal)}
+.src-badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.video-note{font-size:.78rem;color:var(--dim);margin:8px 0 0}
+
+/* ---------- sections ---------- */
+.sec{padding:78px 0 24px}
+.sec-head{margin-bottom:30px;max-width:840px}
+.sec-head .idx{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.82rem;color:var(--teal);letter-spacing:.14em;margin-bottom:8px}
+.sec-head .idx::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,var(--teal),transparent)}
+.sec-head h2{font-size:clamp(1.85rem,3.3vw,2.65rem);font-weight:900;margin-bottom:10px}
+.sec-head .lead{color:var(--muted);font-size:1.02rem;margin:0}
+.subhead{display:flex;align-items:center;gap:12px;margin:34px 0 16px;font-size:1.22rem;font-weight:800;color:#fff}
+.subhead .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(67,217,198,.12);border:1px solid rgba(67,217,198,.3);font-size:1.1rem;flex:none}
+
+.card{background:linear-gradient(160deg,rgba(21,38,68,.82),rgba(10,19,37,.86));border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;position:relative;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--line2)}
+.card h3{font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:8px}
+.card p{color:var(--muted);margin-bottom:.65em}
+.card p:last-child{margin-bottom:0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.span2{grid-column:span 2}
+.num{font-family:var(--mono);font-weight:700;color:var(--teal)}
+.big{font-size:1.9rem;font-weight:900;line-height:1.15;color:#fff;font-family:var(--mono);letter-spacing:-.01em}
+.big.teal{color:var(--teal)} .big.amber{color:var(--amber)} .big.coral{color:var(--coral)} .big.violet{color:var(--violet)}
+.k{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+.formula{display:block;font-family:var(--mono);font-size:.95rem;color:#dff7f3;background:rgba(3,9,20,.72);border:1px solid rgba(67,217,198,.25);border-left:3px solid var(--teal);padding:10px 14px;border-radius:10px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.callout{border-radius:14px;padding:14px 18px;border:1px solid rgba(255,200,87,.32);background:rgba(255,200,87,.07);color:#ffe6ad;font-size:.94rem;margin-top:14px}
+.callout b{color:#fff}
+.callout.teal{border-color:rgba(67,217,198,.32);background:rgba(67,217,198,.07);color:#c9f5ef}
+.callout.coral{border-color:rgba(255,122,138,.32);background:rgba(255,122,138,.07);color:#ffd3d9}
+.quote{margin:26px 0 0;padding:20px 24px;border-left:3px solid var(--amber);background:rgba(255,200,87,.06);border-radius:0 14px 14px 0;font-size:1.08rem;color:#ffedc2}
+.quote cite{display:block;font-style:normal;font-size:.82rem;color:var(--muted);margin-top:6px}
+
+/* ---------- agenda ---------- */
+.agenda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.agenda a{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border-radius:16px;background:linear-gradient(160deg,rgba(21,38,68,.82),rgba(10,19,37,.86));border:1px solid var(--line);color:var(--text);transition:.22s}
+.agenda a:hover{text-decoration:none;border-color:rgba(67,217,198,.55);transform:translateY(-3px)}
+.agenda a b{font-family:var(--mono);color:var(--teal);font-size:.85rem;letter-spacing:.1em}
+.agenda a strong{font-size:1.12rem;color:#fff}
+.agenda a span{font-size:.86rem;color:var(--muted)}
+.agenda a em{margin-left:auto;font-style:normal;color:var(--teal);font-weight:700;font-size:.86rem}
+
+/* ---------- timeline ---------- */
+#timelineList{position:relative;display:flex;flex-direction:column;gap:14px;margin-top:22px}
+#timelineList::before{content:"";position:absolute;left:86px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),rgba(78,168,255,.5),rgba(154,167,255,.35),transparent)}
+.tl-item{display:grid;grid-template-columns:74px 1fr;gap:32px;position:relative;align-items:start}
+.tl-item[hidden]{display:none}
+.tl-date{text-align:right;padding-top:16px}
+.tl-date b{display:block;font-family:var(--mono);font-size:1.08rem;color:#fff;line-height:1.2}
+.tl-date span{font-size:.72rem;color:var(--dim);letter-spacing:.08em}
+.tl-item::before{content:"";position:absolute;left:80px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--teal);box-shadow:0 0 0 4px rgba(67,217,198,.12)}
+.tl-item[data-cats*="talk"]::before{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,200,87,.12)}
+.tl-item[data-cats*="lab"]::before{border-color:var(--teal);box-shadow:0 0 0 4px rgba(67,217,198,.14)}
+.tl-item[data-cats*="exam"]::before{border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,122,138,.12)}
+.tl-item[data-cats*="future"]::before{border-color:var(--green);box-shadow:0 0 0 4px rgba(110,231,168,.12)}
+.tl-card{background:linear-gradient(160deg,rgba(21,38,68,.8),rgba(10,19,37,.86));border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.tl-card h3{font-size:1.08rem;margin:6px 0 6px;color:#fff;font-weight:800}
+.tl-card p{color:var(--muted);font-size:.95rem;margin:0}
+.tl-tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{border:1px solid var(--line2);background:rgba(126,166,226,.06);color:var(--muted);font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s;text-align:left}
+.tab:hover{color:#fff;border-color:rgba(67,217,198,.5)}
+.tab.active{background:linear-gradient(135deg,rgba(67,217,198,.2),rgba(78,168,255,.16));border-color:rgba(67,217,198,.7);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tab small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
+.tab.active small{color:#bfeee8}
+.panel{display:none;animation:fadeUp .35s ease both}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:rgba(4,10,22,.5)}
+table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+table.tbl th{text-align:left;font-size:.76rem;letter-spacing:.08em;color:var(--teal);font-weight:700;padding:11px 14px;border-bottom:1px solid var(--line2);background:rgba(67,217,198,.05);white-space:nowrap}
+table.tbl td{padding:10px 14px;border-bottom:1px solid rgba(126,166,226,.1);color:#dbe6f8;vertical-align:top}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.r,table.tbl th.r{text-align:right}
+table.tbl tr.hl td{background:rgba(255,200,87,.06)}
+table.tbl td .muted{font-size:.8rem}
+
+/* ---------- talk panels ---------- */
+.talk-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.talk-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fact-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.fact{border:1px solid var(--line);background:rgba(4,10,22,.5);border-radius:13px;padding:12px 14px}
+.fact b{display:block;font-family:var(--mono);font-size:1.3rem;color:#fff;line-height:1.25}
+.fact span{font-size:.76rem;color:var(--muted)}
+.fact.teal b{color:var(--teal)} .fact.amber b{color:var(--amber)} .fact.coral b{color:var(--coral)} .fact.violet b{color:var(--violet)}
+.stack{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0 6px}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.steps{counter-reset:st;display:grid;gap:8px;margin:10px 0 0}
+.steps li{list-style:none;position:relative;padding-left:34px;color:var(--muted);font-size:.93rem;margin:0}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;font-weight:700;color:#04121b;background:var(--teal)}
+.steps{padding-left:0}
+.mini-list{display:grid;gap:8px;margin:0}
+.mini{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(4,10,22,.45)}
+.mini .dot{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem;font-weight:800;color:#04121b;background:var(--teal)}
+.mini b{display:block;color:#fff;font-size:.95rem}
+.mini span{display:block;color:var(--muted);font-size:.87rem;line-height:1.6}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 0}
+.stage{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(4,10,22,.45);position:relative}
+.stage .no{font-family:var(--mono);font-size:.76rem;color:var(--teal);letter-spacing:.1em}
+.stage h4{font-size:1.02rem;margin:4px 0 2px;color:#fff}
+.stage .where{font-size:.8rem;color:var(--amber);margin-bottom:8px;display:block}
+.stage li{font-size:.86rem;color:var(--muted)}
+.q5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.q5 .q{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(4,10,22,.45)}
+.q5 .q b{display:block;font-family:var(--mono);color:var(--teal);font-size:.78rem;letter-spacing:.08em}
+.q5 .q strong{display:block;font-size:1rem;margin:3px 0 6px}
+.q5 .q span{font-size:.82rem;color:var(--muted);line-height:1.55;display:block}
+
+/* ---------- labs / calculators ---------- */
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.calc{border:1px solid rgba(67,217,198,.28);background:linear-gradient(165deg,rgba(12,30,48,.86),rgba(8,17,33,.9));border-radius:var(--r);padding:20px 22px}
+.calc h3{font-size:1.08rem;margin-bottom:4px}
+.calc .sub{font-size:.86rem;color:var(--muted);margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.field input[type=number],.field select{width:100%;background:rgba(3,9,20,.8);border:1px solid var(--line2);border-radius:10px;color:#fff;font:inherit;font-family:var(--mono);font-size:.98rem;padding:9px 12px;outline:none;transition:border-color .2s}
+.field input[type=number]:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(67,217,198,.15)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.out{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:rgba(3,9,20,.55);min-width:0}
+.out b{display:block;font-family:var(--mono);font-size:1.12rem;color:var(--teal);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.out span{font-size:.74rem;color:var(--muted);display:block;line-height:1.4}
+.out.amber b{color:var(--amber)} .out.coral b{color:var(--coral)} .out.violet b{color:var(--violet)} .out.white b{color:#fff}
+.slider-row{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;margin-bottom:8px}
+.slider-row label{font-size:.86rem;color:var(--muted);font-weight:600}
+.slider-row output{font-family:var(--mono);font-size:.92rem;color:#fff;font-weight:700;text-align:right;min-width:96px}
+.slider-row input[type=range]{grid-column:1 / -1;width:100%;accent-color:var(--teal);height:24px;cursor:pointer}
+.chart-box{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:rgba(3,9,20,.55);padding:10px 8px 6px}
+.chart-box svg{display:block;width:100%;height:auto}
+.chart-cap{font-size:.78rem;color:var(--dim);padding:2px 8px 4px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;font-weight:700;padding:6px 13px;cursor:pointer}
+.seg button.active{background:var(--teal);color:#04121b}
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.preset{border:1px solid var(--line2);background:rgba(126,166,226,.07);color:var(--muted);font:inherit;font-size:.78rem;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;transition:.2s}
+.preset:hover{color:#fff;border-color:var(--teal)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.9rem;margin:8px 0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;color:#e6effc;font-family:var(--mono);font-size:.88rem;overflow-wrap:anywhere}
+
+/* ---------- Q&A flip ---------- */
+.qa{display:grid;gap:12px}
+.qa .qac{border:1px solid var(--line);border-radius:14px;background:rgba(4,10,22,.45);padding:16px 18px}
+.qa .qac h4{font-size:.98rem;color:#fff;display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.qa .qac h4 i{flex:none;font-style:normal;font-family:var(--mono);font-size:.74rem;font-weight:800;color:#04121b;background:var(--amber);border-radius:6px;padding:1px 7px;margin-top:3px}
+.qa .ans{font-size:.9rem;border-radius:10px;padding:9px 12px;margin-top:7px;line-height:1.65}
+.qa .ans.old{background:rgba(255,122,138,.08);border:1px solid rgba(255,122,138,.25);color:#ffd6dc}
+.qa .ans.new{background:rgba(67,217,198,.08);border:1px solid rgba(67,217,198,.28);color:#d3f6f1}
+.qa .ans b{display:block;font-size:.76rem;letter-spacing:.08em;margin-bottom:2px}
+.qa .ans.old b{color:#ff9eab} .qa .ans.new b{color:var(--teal)}
+
+/* ---------- spring svg ---------- */
+.spring-box{border:1px solid var(--line);border-radius:14px;background:rgba(3,9,20,.55);padding:8px;margin:10px 0}
+.spring-box svg{display:block;width:100%;height:auto;max-height:210px}
+
+/* ---------- STL ---------- */
+.stl-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:20px;align-items:start}
+.stl-stage{position:relative;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#12305a 0%,#071226 58%,#03070f 100%);aspect-ratio:16/10}
+.stl-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.stl-stage canvas:active{cursor:grabbing}
+.stl-badge{position:absolute;left:14px;top:12px;font-size:.74rem;font-weight:700;color:#ffd98a;background:rgba(3,9,20,.72);border:1px solid rgba(255,200,87,.35);border-radius:999px;padding:4px 11px;pointer-events:none}
+.stl-hint{position:absolute;right:14px;bottom:10px;font-size:.72rem;color:rgba(220,235,255,.7);pointer-events:none;background:rgba(3,9,20,.55);padding:3px 9px;border-radius:999px}
+.stl-legend{position:absolute;left:14px;bottom:12px;display:flex;align-items:center;gap:7px;font-size:.68rem;color:rgba(220,235,255,.75);pointer-events:none;background:rgba(3,9,20,.55);padding:4px 9px;border-radius:999px}
+.stl-legend i{width:84px;height:7px;border-radius:4px;background:linear-gradient(90deg,#0b2a5b,#1a5c9e,#d9c58a,#3f8f5a,#8a7a52,#eef2f7);display:inline-block}
+.stl-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:12px;font-size:.86rem;color:var(--muted)}
+.stl-ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--teal)}
+.stl-ctrl label{display:inline-flex;align-items:center;gap:7px;font-weight:600;cursor:pointer}
+.stl-ctrl input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
+.pipe{display:grid;gap:7px;counter-reset:pp}
+.pipe li{list-style:none;position:relative;padding:9px 12px 9px 44px;border:1px solid var(--line);border-radius:11px;background:rgba(4,10,22,.45);font-size:.88rem;color:var(--muted);margin:0}
+.pipe li b{color:#fff}
+.pipe li::before{counter-increment:pp;content:counter(pp);position:absolute;left:11px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;font-weight:800;color:#04121b;background:var(--teal)}
+.pipe{padding-left:0}
+.param-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.param-chips code{font-family:var(--mono);font-size:.76rem;color:#d8e6fb;background:rgba(4,10,22,.6);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+
+/* ---------- works + scores ---------- */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.work{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(21,38,68,.82),rgba(10,19,37,.86));color:var(--text);transition:.22s}
+.work:hover{text-decoration:none;border-color:rgba(67,217,198,.55);transform:translateY(-3px)}
+.work .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.work .score{font-family:var(--mono);font-weight:800;color:var(--amber);font-size:.9rem}
+.work strong{font-size:1.02rem;color:#fff}
+.work span{font-size:.85rem;color:var(--muted);line-height:1.6}
+.work em{font-style:normal;color:var(--teal);font-weight:700;font-size:.84rem;margin-top:auto;padding-top:6px}
+.score-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}
+.hero-grid>*,.talk-grid>*,.lab-grid>*,.stl-grid>*,.score-layout>*{min-width:0}
+.bars{display:grid;gap:8px}
+.bar-row{display:grid;grid-template-columns:112px 1fr 44px;gap:10px;align-items:center;font-size:.84rem}
+.bar-row .nm{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-tr{height:10px;border-radius:999px;background:rgba(126,166,226,.12);overflow:hidden}
+.bar-fl{height:100%;border-radius:999px;background:linear-gradient(90deg,#2bb8a8,#43d9c6 40%,#6fc3ff);box-shadow:0 0 12px rgba(67,217,198,.35)}
+.bar-row .sc{font-family:var(--mono);font-weight:800;color:#fff;text-align:right}
+.bar-row.pending .bar-tr{background:repeating-linear-gradient(90deg,rgba(126,166,226,.14) 0 6px,transparent 6px 12px)}
+.bar-row.pending .sc{color:var(--dim);font-weight:600;font-size:.76rem}
+.score-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+
+/* ---------- AI workflow ---------- */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:fl}
+.flow .step{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(4,10,22,.45);position:relative}
+.flow .step b{display:block;font-family:var(--mono);font-size:.76rem;color:var(--teal);letter-spacing:.1em;margin-bottom:4px}
+.flow .step strong{display:block;font-size:1rem;margin-bottom:4px}
+.flow .step span{font-size:.86rem;color:var(--muted);line-height:1.62;display:block}
+.tool-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.tool{font-size:.8rem;font-weight:600;color:#dbe6f8;border:1px solid var(--line2);background:rgba(4,10,22,.5);padding:5px 12px;border-radius:999px}
+.tool b{color:var(--teal);font-weight:700}
+pre.prompt{font-family:var(--mono);font-size:.82rem;line-height:1.65;color:#cfe0f7;background:rgba(3,9,20,.8);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:8px 0 0;white-space:pre-wrap}
+
+/* ---------- reflection ---------- */
+.reflect{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rf{padding:24px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,rgba(21,38,68,.82),rgba(10,19,37,.86));position:relative;overflow:hidden}
+.rf::after{content:attr(data-n);position:absolute;right:14px;top:2px;font-family:var(--mono);font-size:3.6rem;font-weight:900;color:rgba(126,166,226,.09);line-height:1}
+.rf h3{font-size:1.14rem;margin-bottom:8px;color:#fff}
+.rf p{color:var(--muted);font-size:.95rem;margin:0}
+
+/* ---------- refs/footer ---------- */
+.refs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 26px;font-size:.88rem;color:var(--muted)}
+.refs div{padding-left:16px;position:relative}
+.refs div::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.refs a{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 46px;color:var(--dim);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:flex-start}
+footer b{color:#dbe6f8}
+.toTop{position:fixed;right:20px;bottom:22px;z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(10,20,38,.86);color:var(--teal);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(8px)}
+.toTop.show{opacity:1;pointer-events:auto}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .panel{animation:none}
+}
+
+/* ---------- presentation mode ---------- */
+#hud{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;align-items:center;gap:8px;background:rgba(6,12,24,.88);border:1px solid var(--line2);border-radius:999px;padding:7px 10px;backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:calc(100vw - 24px)}
+#hud button{border:1px solid var(--line2);background:rgba(126,166,226,.08);color:var(--text);font:inherit;font-size:.82rem;font-weight:700;border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}
+#hud button:hover{border-color:var(--teal);color:var(--teal)}
+#hud button.exit{color:var(--coral);border-color:rgba(255,122,138,.4)}
+#hud .hud-title{font-size:.84rem;font-weight:700;color:#fff;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud .hud-keys{font-size:.72rem;color:var(--muted);padding-right:8px;white-space:nowrap}
+body.presenting{scroll-snap-type:y proximity}
+body.presenting .topbar{transform:translateY(-105%);position:fixed;width:100%}
+body.presenting .slide-sec{scroll-snap-align:start;min-height:100vh;padding-top:64px;padding-bottom:88px}
+body.presenting .toTop{display:none}
+body.presenting .progress{height:4px}
+body.presenting .hud-keys{display:inline}
+.hud-keys{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .hero-grid,.talk-grid,.lab-grid,.stl-grid,.score-layout{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:34px}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .agenda{grid-template-columns:repeat(2,1fr)}
+  .works{grid-template-columns:repeat(2,1fr)}
+  .q5{grid-template-columns:repeat(3,1fr)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .navlinks a{padding:6px 8px;font-size:.82rem}
+  .brand small{display:none}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .topbar .inner{flex-wrap:wrap;gap:8px 10px;padding:9px 16px}
+  .navlinks{order:3;flex-basis:100%;margin-left:0}
+  .present-btn{margin-left:auto}
+  .sec{padding:56px 0 16px}
+  .g2,.g3,.g4,.reflect,.refs{grid-template-columns:1fr}
+  .span2{grid-column:auto}
+  .agenda{grid-template-columns:1fr}
+  .works{grid-template-columns:1fr}
+  .q5{grid-template-columns:1fr}
+  .path{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .fact-row{grid-template-columns:repeat(2,1fr)}
+  .fields,.outs{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr;gap:4px;padding-left:26px}
+  #timelineList::before{left:7px}
+  .tl-item::before{left:1px;top:6px}
+  .tl-date{text-align:left;padding-top:0;display:flex;gap:8px;align-items:baseline}
+  .tl-date b{font-size:.92rem}
+  #hud .hud-keys{display:none}
+  .score-stats{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:92px 1fr 44px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar" id="topbar">
+  <div class="inner">
+    <a class="brand" href="#hero" aria-label="回到開頭">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0d1c36"/><path d="M5 35h12l6-17 9 31 8-23 5 9h14" fill="none" stroke="#43d9c6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>地球物理通論<small>FINAL REPORT · 2026</small></span>
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="章節導覽">
+      <a href="#map">地圖</a>
+      <a href="#timeline">學期總覽</a>
+      <a href="#talks">三場演講</a>
+      <a href="#labs">兩場實驗</a>
+      <a href="#practice">互動實作</a>
+      <a href="#stl">琉球 STL</a>
+      <a href="#topics">主題課程</a>
+      <a href="#works">作品成績</a>
+      <a href="#ai">AI 工作流</a>
+      <a href="#reflection">心得</a>
+    </nav>
+    <button class="present-btn" id="presentBtn" type="button" title="以全螢幕逐段口頭報告（← → 翻頁）">▶ 報告模式</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero slide-sec" id="hero" data-title="開場">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">地球物理通論 · 期末口頭報告</span>
+        <h1>從地震波，<br><span class="grad">到重力場</span></h1>
+        <p class="sub">一學期的觀測筆記：課程 × 三場演講 × 兩場實驗 × 互動實作</p>
+        <p class="lead">板塊怎麼動、震波怎麼走、重力怎麼量、地下密度怎麼被看見——這學期我們從課本公式一路走到校園草地上的儀器、程式管線與 AI 工作流。這份網頁與影片，是這段學習旅程的完整整理。</p>
+        <div class="meta-row">
+          <span class="tag t-hw">報告人｜彭可安</span>
+          <span class="tag t-course">授課教師｜陳達毅</span>
+          <span class="tag t-talk">2026.12.23</span>
+          <span class="tag">臺北市立大學</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-p" href="#heroVideo" id="heroPlay">▶ 播放期末影片</a>
+          <a class="btn btn-g" href="assets/final-report.mp4" id="dlMp4" download>⬇ 下載 MP4</a>
+          <a class="btn btn-g" href="#map">開始導覽 ↓</a>
+        </div>
+        <div class="hero-stats" aria-label="學期數據">
+          <div class="hstat"><b>17</b><span>週課程活動</span></div>
+          <div class="hstat"><b>3</b><span>場專題演講</span></div>
+          <div class="hstat"><b>2</b><span>場實驗</span></div>
+          <div class="hstat"><b>15</b><span>項 eeclass 作業</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="video-frame" id="heroVideo">
+          <div id="videoSlot">
+            <div class="video-placeholder">
+              <div class="play-ico">▶</div>
+              <strong>期末影片載入中…</strong>
+              <span class="small">若持續顯示此畫面，請直接開啟 <a href="assets/final-report.mp4">assets/final-report.mp4</a></span>
+            </div>
+          </div>
+        </div>
+        <div class="video-bar">
+          <span class="src-badge" id="videoSourceBadge"><i></i>來源：本地 MP4</span>
+          <a class="btn btn-g btn-sm" href="assets/final-report.srt" download>下載字幕 .srt</a>
+          <a class="btn btn-g btn-sm" id="museLink" hidden target="_blank" rel="noopener">muse.ai 互動頁 ↗</a>
+          <a class="btn btn-g btn-sm" id="ytLink" hidden target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>
+        </div>
+        <p class="video-note">影片：4 分 56 秒・1920×1080・24 fps・繁中旁白與字幕（14 段、103 條字幕）。YouTube／muse.ai 連結可由 <code class="mono">REPORT_CONFIG</code> 填入，填入後上方播放器會自動改為嵌入。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section class="sec slide-sec" id="map" data-title="報告地圖">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">00 / REPORT MAP</span>
+      <h2>一份報告，六個入口</h2>
+      <p class="lead">先用一句話總結這學期：<strong>「地球物理，是用有限且帶誤差的觀測，去回答看不見的地下問題。」</strong> 以下六個入口對應口頭報告的六個段落，點擊即可跳到該章節。</p>
+    </div>
+    <div class="agenda reveal">
+      <a href="#timeline"><b>01</b><strong>學期總覽</strong><span>09/09 → 12/23 的課程地圖與三條學習主線</span><em>前往 →</em></a>
+      <a href="#talks"><b>02</b><strong>三場專題演講</strong><span>梁文宗 × 爆炸地震學｜王禹翔 × 職涯跨界｜羅祐宗 × 重力探勘</span><em>前往 →</em></a>
+      <a href="#labs"><b>03</b><strong>兩場實驗</strong><span>相對重力測勘（12/02）與折射震測（10/07），含真實數據與試算</span><em>前往 →</em></a>
+      <a href="#practice"><b>04</b><strong>互動實作</strong><span>PGV 衰減試算、零常彈簧設計器、布蓋異常三個追問</span><em>前往 →</em></a>
+      <a href="#stl"><b>05</b><strong>琉球 STL 與主題課程</strong><span>從 15″ 地形 DEM 到可列印的封閉三角網格，以及板塊構造、PyGMT、Hugging Face</span><em>前往 →</em></a>
+      <a href="#works"><b>06</b><strong>作品、成績與 AI 工作流</strong><span>15 項作業一覽、作品傳送門、這份報告的產製流程與學習心得</span><em>前往 →</em></a>
+    </div>
+    <div class="quote reveal">
+      「沒有目擊證人的現場，地震波就是證據；看不見的地下，重力差值就是線索。」
+      <cite>—— 本學期兩條主線：爆炸地震學（梁文宗）與重力探勘（羅祐宗）</cite>
+    </div>
+  </div>
+</section>
+<!-- ============ TIMELINE ============ -->
+<section class="sec slide-sec" id="timeline" data-title="學期總覽">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">01 / SEMESTER MAP</span>
+      <h2>十八週，三條交織的學習主線</h2>
+      <p class="lead">時間軸整理自 eeclass 課程活動頁（地球物理通論，代碼 55106）與 15 項作業說明。點選標籤可以篩選：<strong>課程</strong>、<strong>演講</strong>、<strong>實驗</strong>、<strong>作業</strong>、<strong>考試</strong>與<strong>未來活動</strong>。</p>
+    </div>
+    <div class="chips reveal" id="tlFilters" role="tablist" aria-label="時間軸篩選">
+      <button class="chip active" type="button" data-filter="all">全部</button>
+      <button class="chip" type="button" data-filter="course">課程</button>
+      <button class="chip" type="button" data-filter="talk">演講</button>
+      <button class="chip" type="button" data-filter="lab">實驗</button>
+      <button class="chip" type="button" data-filter="hw">作業</button>
+      <button class="chip" type="button" data-filter="exam">考試</button>
+      <button class="chip" type="button" data-filter="future">未來活動</button>
+    </div>
+    <div id="timelineList" aria-live="polite"></div>
+
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card reveal">
+        <span class="tag t-course">主線 A｜固體地球物理基礎</span>
+        <h3 style="margin-top:10px">板塊構造 × 震測</h3>
+        <p>從 09/09 的課程介紹、09/30 的板塊構造學習單，到 10/07 的校園折射震測與 10/28 期中考。關鍵字：板塊邊界、地震分布、走時曲線、臨界折射、交叉距離。</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag t-lab">主線 B｜重力探勘</span>
+        <h3 style="margin-top:10px">從概念到草地上的儀器</h3>
+        <p>11/04 重力探勘入門 → 11/25 重力異常概念 → 12/02 校園相對重力測勘 → 12/09 羅祐宗演講 → 12/16 重力實驗資料處理。關鍵字：自由空間、布蓋、漂移修正、迴圈觀測。</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag t-hw">主線 C｜AI 與資料工作流</span>
+        <h3 style="margin-top:10px">把 AI 放進每一天</h3>
+        <p>Antigravity IDE、OpenCode、Hermes Agent、Obsidian、Hugging Face、GitHub Pages，加上 ChatGPT 與 Gemini。每一次作業都要求附上 AI 對話紀錄，讓「怎麼問、怎麼查證」也成為學習成果。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TALKS ============ -->
+<section class="sec slide-sec" id="talks" data-title="三場專題演講">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">02 / KEYNOTES</span>
+      <h2>三場演講：地震波、職涯路、重力場</h2>
+      <p class="lead">三場演講分別從<strong>研究前線</strong>（爆炸地震學）、<strong>職涯視角</strong>（走出地科實驗室）與<strong>方法總覽</strong>（重力探勘）切入，剛好補上課程裡「為什麼」與「然後呢」的那一塊。</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="演講切換">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-talk-tab="liang">🎙 梁文宗<small>爆炸地震學｜11/18</small></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-talk-tab="wang">🧭 王禹翔<small>走一條沒被定義的路｜11/25</small></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-talk-tab="luo">🌍 羅祐宗<small>重力資料處理與重力探勘｜12/09</small></button>
+    </div>
+
+    <!-- ===== 梁文宗 ===== -->
+    <div class="panel active" data-talk-panel="liang" role="tabpanel">
+      <div class="talk-meta">
+        <span class="tag t-talk">2026.11.18</span>
+        <span class="tag">中央研究院地球科學研究所｜梁文宗 博士</span>
+        <span class="tag t-hw">作業9｜95 分</span>
+        <a class="tag t-course" href="../explosion-seismology-web/index.html" data-link="explosion" target="_blank" rel="noopener">完整網頁作品 ↗</a>
+      </div>
+      <div class="talk-grid">
+        <div class="card reveal">
+          <h3>🎤 法醫地震學：在沒有目擊證人的情況下抽絲剝繭</h3>
+          <p>運用地震學原理分析波形訊號，重建火山活動、大氣爆炸、恐怖攻擊、礦場爆破、管線氣爆或核子試爆等事件的原始面貌。梁老師先舉 1998 年肯亞美國大使館、2000 年庫爾斯克號核潛艦、2000 年新墨西哥州天然氣管線，以及 2017 年韓國浦項地熱開發觸發的 M5.4 地震為例。</p>
+          <div class="fact-row">
+            <div class="fact amber"><b>6 次</b><span>北韓核試（2006–2017）</span></div>
+            <div class="fact"><b>mb 6.3</b><span>2017/09/03 體波規模</span></div>
+            <div class="fact teal"><b>Mw 5.2</b><span>總地震矩換算規模</span></div>
+            <div class="fact coral"><b>42%</b><span>爆炸分量佔總地震矩</span></div>
+          </div>
+          <h4 style="color:#fff;margin:12px 0 8px;font-size:1rem">北韓豐溪里核試：六次事件在牡丹江測站（IC.MDJ，約 370 km）都留下清楚波形</h4>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>日期</th><th>規模</th><th>備註</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">2006/10/09</td><td class="mono">mb 4.3</td><td>第一次核試</td></tr>
+                <tr><td class="mono">2009/05/25</td><td class="mono">mb 4.7</td><td>第二次核試</td></tr>
+                <tr><td class="mono">2013/02/12</td><td class="mono">mb 5.1</td><td>第三次核試</td></tr>
+                <tr><td class="mono">2016/01/06</td><td class="mono">mb 5.1</td><td>第四次核試</td></tr>
+                <tr><td class="mono">2016/09/09</td><td class="mono">mb 5.3</td><td>第五次核試</td></tr>
+                <tr class="hl"><td class="mono">2017/09/03</td><td class="mono">mb 6.3（Mw 5.2）</td><td>第六次、歷次最大</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>🔬 2017/09/03：震源類型反演與觀測角度</h3>
+          <p class="small">以 BJT、HIA、MDJ、INCN 等測站 0.02–0.05 Hz 長週期波形，聯合 34 個遠震 P 波極性反演（Nayak &amp; Dreger, 2015）。總地震矩 7.94 × 10<sup>23</sup> dyne·cm，其中爆炸分量 3.36 × 10<sup>23</sup>（Mw 4.95）。</p>
+          <div class="stack" role="img" aria-label="震源分量比例：ISO 42%、CLVD 24%、DC 34%">
+            <i style="width:42%;background:linear-gradient(90deg,#ff9f43,#ffc857)"></i>
+            <i style="width:24%;background:linear-gradient(90deg,#9aa7ff,#6f86ff)"></i>
+            <i style="width:34%;background:linear-gradient(90deg,#2bb8a8,#43d9c6)"></i>
+          </div>
+          <div class="legend">
+            <span><i style="background:#ffc857"></i>ISO 等向 42%</span>
+            <span><i style="background:#8b97ff"></i>CLVD 24%</span>
+            <span><i style="background:#43d9c6"></i>DC 雙力偶 34%</span>
+            <span class="mono">VR ≈ 70.3%</span>
+          </div>
+          <span class="formula">mb vs Ms：核爆 Ms 偏低（Ms ≈ 1.25 mb − 2.2 之下）</span>
+          <div class="mini-list" style="margin-top:10px">
+            <div class="mini"><span class="dot">1</span><div><b>mb 與 Ms 不成比例</b><span>天然地震沿趨勢帶分布，核爆的 Ms 明顯偏低。</span></div></div>
+            <div class="mini"><span class="dot">2</span><div><b>Pg/Lg 頻譜比偏高</b><span>爆炸以體積變化為主、P 波強；天然地震以剪切滑動為主、S 波較強。爆炸的 log₁₀(Pg/Lg) 明顯為正。</span></div></div>
+            <div class="mini"><span class="dot">3</span><div><b>震源非常淺</b><span>2017 年事件反演假設深度約 1 公里，天然地震可分布在地殼或更深處。</span></div></div>
+            <div class="mini"><span class="dot">4</span><div><b>震源機制有爆炸分量</b><span>最佳解偏離偏量線、朝向爆炸端，ISO 等向分量達 42%。</span></div></div>
+          </div>
+          <p class="small muted" style="margin-top:10px">20 秒表面雷利波（0.05 Hz、群速度約 3.35 km/s）在 900–1100 km 附近出現相對較大振幅，講者歸因於日本海下方構造不均質造成的聚焦與散焦。</p>
+        </div>
+      </div>
+
+      <div class="talk-grid" style="margin-top:16px">
+        <div class="card reveal">
+          <h3>💥 TAIGER 陸地炸測（2006–2009）：把實驗室搬到台灣本島</h3>
+          <p class="small">TAiwan Integrated GEodynamic Research：2008 年陸地炸測十次（北部線 N1–N4、南部線 S1–S4），炸藥量 500–3000 kg；炸點鑽井埋藥後覆蓋角礫石。炸藥量與 ML 不是單純正比，代表每次爆破的爆炸效率不同。</p>
+          <div class="tbl-wrap">
+            <table class="tbl" style="min-width:420px">
+              <thead><tr><th>炸點</th><th class="r">炸藥 (kg)</th><th class="r">CWB ML</th><th>炸點</th><th class="r">炸藥 (kg)</th><th class="r">CWB ML</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">S1</td><td class="r mono">1000</td><td class="r mono">3.02</td><td class="mono">N1</td><td class="r mono">750</td><td class="r mono">2.56</td></tr>
+                <tr><td class="mono">S2</td><td class="r mono">750</td><td class="r mono">2.62</td><td class="mono">N2</td><td class="r mono">750</td><td class="r mono">1.55</td></tr>
+                <tr><td class="mono">S3</td><td class="r mono">500</td><td class="r mono">1.89</td><td class="mono">N3</td><td class="r mono">750</td><td class="r mono">2.10</td></tr>
+                <tr class="hl"><td class="mono">S3P</td><td class="r mono">1500</td><td class="r mono">1.78</td><td class="mono">N3P</td><td class="r mono">3000</td><td class="r mono">2.67</td></tr>
+                <tr><td class="mono">S4</td><td class="r mono">750</td><td class="r mono">2.30</td><td class="mono">N4</td><td class="r mono">1000</td><td class="r mono">2.43</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="steps">
+            <li><strong>去除儀器響應</strong>：<span class="mono">Z(ω)=S(ω)E(ω)a(ω)I(ω)=u(ω)I(ω)</span>，由計數值還原真實地面速度 u(ω)。</li>
+            <li><strong>時頻圖</strong>：比對 14.7 km 與 50.1 km 測站，辨認 P、S 到時與高頻隨距離衰減。</li>
+            <li><strong>SNR 品質檢驗</strong>：高通濾波後界定訊號窗與噪訊窗，剔除品質不佳的測站。</li>
+            <li><strong>主頻高斯濾波</strong>：以中心頻率 f₀ 取出特定頻段，由封包線峰值取得 PGV。</li>
+          </ol>
+        </div>
+        <div class="card reveal">
+          <h3>📐 近地表爆炸的 PGV 衰減式與高雄氣爆</h3>
+          <span class="formula">log₁₀(PGV_h) = a·log₁₀(X) + bX + c·M_L + d</span>
+          <div class="fact-row" style="grid-template-columns:repeat(3,1fr)">
+            <div class="fact teal"><b>a = −1.41</b><span>距離項</span></div>
+            <div class="fact teal"><b>c = 1.16</b><span>規模項</span></div>
+            <div class="fact teal"><b>d = −6.63</b><span>常數項</span></div>
+          </div>
+          <p class="small muted">b 值未列於投影片（bX 項不計入本頁試算）。公式主要建立在 TAIGER 岩盤測站資料上。</p>
+          <div class="callout">
+            <b>應用：2014/07/31 高雄氣爆。</b> 把各測站 PGV 對距離作圖，氣爆資料點落在 M<sub>L</sub> = 2 與 3 的參考線之間，推估區域規模約 <b>M<sub>L</sub> = 2.38</b>——一套人工炸測建立的經驗式，回頭回答了真實災害事件的規模。
+          </div>
+          <div class="callout coral">
+            <b>講者誠實指出的限制：</b>公式由岩盤測站建立；西部平原觀測到的 PGV 衰減型態與岩盤有顯著差異，平原區近地表爆炸事件的衰減方程式仍待建立。
+          </div>
+          <p class="small" style="margin-top:12px;color:#dbe6f8"><strong>我的反思：</strong>以前寫報告常急著把數字代入公式，卻忽略資料是怎麼被處理乾淨的——儀器響應有沒有去掉？時窗選得對不對？「這個訊號真的可信嗎？」是這堂演講留給我最重要的一句話。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 王禹翔 ===== -->
+    <div class="panel" data-talk-panel="wang" role="tabpanel">
+      <div class="talk-meta">
+        <span class="tag t-talk">2026.11.25</span>
+        <span class="tag">王禹翔｜「走一條沒被定義的路：地科人的職涯求生筆記與跨界冒險之旅」OFF THE MAP</span>
+        <span class="tag t-hw">作業10｜93 分</span>
+      </div>
+      <div class="card reveal">
+        <h3>🧭 從地震中心到 iRent 與物流：一條沒有地圖的路</h3>
+        <p>王禹翔老師用「軌跡、定位、導航、留痕」四個主題，分享自己從地球科學研究、政府專案到商業數據應用的三階段職涯。他曾任資料科學家／專案副理、大數據工程師／分析師、課長／專案經理，以及中央氣象署地震測報中心助理研究員。</p>
+        <div class="path">
+          <div class="stage">
+            <span class="no">STAGE 01</span>
+            <h4>學術研究期</h4>
+            <span class="where">中正地環所・太遙中心・地震中心</span>
+            <ul>
+              <li>即時資料傳輸</li>
+              <li>地表變形分析（InSAR、GPS）</li>
+              <li>地震前兆研究</li>
+              <li>核心問題：資料怎麼取得、可不可信、怎麼解釋？</li>
+            </ul>
+          </div>
+          <div class="stage">
+            <span class="no">STAGE 02</span>
+            <h4>政府專案期</h4>
+            <span class="where">興創知能</span>
+            <ul>
+              <li>資訊系統開發</li>
+              <li>模型設計與應用</li>
+              <li>為客戶尋找解決方案</li>
+              <li>核心問題：怎麼交付、怎麼驗收、符合規範？</li>
+            </ul>
+          </div>
+          <div class="stage">
+            <span class="no">STAGE 03</span>
+            <h4>商業應用期</h4>
+            <span class="where">iRent 和雲行動服務・永聯物流開發 ALP</span>
+            <ul>
+              <li>駕駛行為研究</li>
+              <li>商業標籤應用</li>
+              <li>配送路線優化</li>
+              <li>核心問題：能不能省成本、增營收、明天就能用？</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card reveal">
+          <h3>🏛 產、官、學的三種語言</h3>
+          <div class="tbl-wrap">
+            <table class="tbl" style="min-width:0">
+              <thead><tr><th>場域</th><th>每天在意的問題</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tag t-course">學術</span></td><td>資料怎麼取得？可信嗎？結果怎麼解釋？</td></tr>
+                <tr><td><span class="tag t-talk">政府</span></td><td>怎麼交付？怎麼驗收？是否符合規範？</td></tr>
+                <tr><td><span class="tag t-lab">商業</span></td><td>能不能省成本？能不能增加營收？明天能用嗎？</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted" style="margin-top:12px">場景與語言一直在變，但不變的底層專業是——</p>
+          <div class="chips" style="margin-top:6px">
+            <span class="tag t-course">GPS 全球定位</span>
+            <span class="tag t-lab">GIS 地理資訊系統</span>
+            <span class="tag t-hw">RS 遙測</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>💡 帶走的一句話</h3>
+          <div class="quote" style="margin-top:0">
+            「跨領域不是否定過去，而是帶著既有的專業，換個戰場解決問題。」
+            <cite>—— 王禹翔，2026.11.25</cite>
+          </div>
+          <p class="small" style="margin-top:14px;color:#dbe6f8"><strong>我的反思：</strong>原本以為地科畢業就是繼續讀研究所或進調查單位，聽完才發現「資料怎麼被信任、被交付、被使用」本身就是可攜帶的能力。與其焦慮科系出路，不如把 GPS、GIS、遙測與資料分析練成能帶到任何戰場的基本功。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 羅祐宗 ===== -->
+    <div class="panel" data-talk-panel="luo" role="tabpanel">
+      <div class="talk-meta">
+        <span class="tag t-talk">2026.12.09</span>
+        <span class="tag">中央大學｜羅祐宗 博士</span>
+        <span class="tag">講題：重力資料處理與重力探勘</span>
+        <span class="tag t-hw">延伸：作業12（5%）、作業13（3%）</span>
+      </div>
+      <div class="card reveal">
+        <h3>🌍 五個問題，貫穿整場重力探勘</h3>
+        <p>羅老師的講義《重力探勘：原理、資料處理、實習與應用》用五個問題把整門學問串起來，從儀器原理一路走到台灣的實際案例。</p>
+        <div class="q5">
+          <div class="q"><b>Q1</b><strong>怎麼量？</strong><span>重力在量什麼、單位與量級（mGal、μGal）、絕對與相對重力測量、彈簧重力儀。</span></div>
+          <div class="q"><b>Q2</b><strong>量到什麼？</strong><span>潮汐與儀器漂移、緯度、自由空間、布蓋與地形修正，以及布蓋密度怎麼選。</span></div>
+          <div class="q"><b>Q3</b><strong>怎麼處理？</strong><span>區域與剩餘異常、簡單形狀、疊加原理、非唯一性、順推與逆推。</span></div>
+          <div class="q"><b>Q4</b><strong>怎麼動手做？</strong><span>迴圈觀測、漂移修正算法、誤差 σ 的估計，以及作業一（合成資料）與作業二（野外測線）。</span></div>
+          <div class="q"><b>Q5</b><strong>有什麼用途？</strong><span>台灣西南部的泥貫入體、中央山脈南段的無震帶——從真實案例看重力異常能回答什麼。</span></div>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card reveal">
+          <h3>🔁 漂移修正：野外資料的第一步</h3>
+          <span class="formula">漂移率 =（回基站讀數 − 出發讀數）÷ 經過時間<br>修正後 = 讀數 − 漂移率 ×（該站時間 − 出發時間）</span>
+          <ul class="small" style="color:var(--muted)">
+            <li>每次外出從<strong>基站</strong>出發、最後回到基站，形成一個<strong>迴圈</strong>；迴圈最好控制在 1 小時左右。</li>
+            <li>講義例子：A 出發 140.10、30 分鐘後回 A 讀 140.15 → 漂移率 0.05 ÷ 30 = 0.00167 mGal/分。</li>
+            <li>同站多次讀數的標準差、迴圈閉合差，都是估計觀測誤差 σ 的獨立資料；σ 要在解釋之前決定。</li>
+          </ul>
+          <span class="formula">1 cm 高程 ≈ 0.002 mGal｜沒有高程，就算不出布蓋異常</span>
+        </div>
+        <div class="card reveal">
+          <h3>📚 課後延伸：從演講到自己的資料</h3>
+          <p class="small">12/16 課堂接續「重力實驗資料處理」，把 12/02 校園實驗的漂移修正、迴圈閉合與誤差估計做完，並發下羅老師的作業一（剖面重磁試算）。</p>
+          <div class="callout teal">
+            <b>作業13 的三個追問：</b>① 零常彈簧是什麼、設計目的與原理？② 布蓋重力異常中，為什麼背斜是正的？③ 為什麼斷層上盤是正的？<br>
+            <span class="small">我用 ChatGPT、Gemini、Antigravity 與 OpenCode 找答案，並在下方「互動實作」整理成更嚴謹的版本。</span>
+          </div>
+          <p class="small" style="margin-top:12px;color:#dbe6f8"><strong>我的反思：</strong>羅老師讓「重力異常」不再只是一個數字：同一顆石頭在平地與山上重量不同、同一台儀器隔兩小時讀數會漂移——真正決定成果的，是願不願意把每一個修正項與誤差來源交代清楚。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ LABS ============ -->
+<section class="sec slide-sec" id="labs" data-title="兩場實驗">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">03 / FIELD &amp; LAB</span>
+      <h2>兩場實驗：把公式帶到草地與測線上</h2>
+      <p class="lead">10/07 的折射震測是這個學期的第一場野外實驗；12/02 的相對重力測勘則把「重力異常」從課本名詞變成儀器讀數。以下數據皆整理自 eeclass 作業11、12 的原始附件。</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="實驗切換">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-lab-tab="gravity">⚖️ 相對重力測勘實驗<small>12/02 09:00｜科學館與圖書館之間的草地</small></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-lab-tab="seismic">🔊 折射震測實驗<small>10/07｜校園測線｜作業6 98 分</small></button>
+    </div>
+
+    <!-- ===== 重力實驗 ===== -->
+    <div class="panel active" data-lab-panel="gravity" role="tabpanel">
+      <div class="lab-grid">
+        <div class="card reveal">
+          <h3>📍 12/02 校園相對重力測勘：15 個站次的閉合迴圈</h3>
+          <p>早上九點，我們在科學館和圖書館之間的草地布置測線。從測點 0（基站）出發，依序量測點 2、4、…、26，最後再回到測點 0：共 <strong>15 個站次</strong>，每站連續讀取 <strong>5 筆</strong>，以平均值作為該站讀數。</p>
+          <div class="fact-row">
+            <div class="fact"><b>15</b><span>站次（含基站頭尾兩次）</span></div>
+            <div class="fact teal"><b>+0.00424</b><span>閉合差（mGal）</span></div>
+            <div class="fact violet"><b>7.71×10⁻⁷</b><span>漂移率（mGal/s）</span></div>
+            <div class="fact coral"><b>−0.183</b><span>測點 26 修正後 Δg（mGal）</span></div>
+          </div>
+          <div class="chart-box">
+            <div class="seg" id="gravMode" role="group" aria-label="重力圖模式">
+              <button type="button" class="active" data-gmode="corr">漂移修正後 Δg</button>
+              <button type="button" data-gmode="raw">原始差值（未修正）</button>
+            </div>
+            <svg id="gravityChart" viewBox="0 0 760 350" role="img" aria-label="12月2日重力測勘：各測點相對基站的漂移修正後重力差，從測點0的0一路下降到測點26約負0.183 mGal"></svg>
+            <p class="chart-cap">縱軸：相對第一次基站平均讀數的差值（mGal）；橫軸：測點編號（0 為基站，左端出發、右端返回）。資料：eeclass 作業12 附件 <span class="mono">1202_station_means.csv</span>；平均讀數標準差介於 0.0011–0.0143 mGal。</p>
+          </div>
+          <div class="callout">
+            <b>為什麼要頭尾都回基站？</b> 基站位置固定、重力不會變；頭尾讀數的差（這裡是 +0.00424 mGal）就是這段時間內<strong>潮汐與儀器漂移</strong>的總和。把它除以經過的 5,499 秒，得到漂移率後，再依每一站離出發的時間比例扣除。修正後，測點 26 比基站低約 <strong>0.183 mGal</strong>，而且從 0 到 26 大致單調下降。
+          </div>
+          <p class="small muted" style="margin-top:10px">註：讀數由手寫紀錄表照片判讀輸入，原始資料中有 6 筆讀數被標記為存疑（例如字跡重疊、末位被格線遮住）；本頁採用官方附件的每站平均，不另行重算。</p>
+        </div>
+
+        <div>
+          <div class="calc reveal" id="gravCalc">
+            <h3>🧮 自由空間／布蓋修正試算</h3>
+            <p class="sub">實測的 0.183 mGal 還不能直接解釋成地下密度！先輸入 Δg、測點與基站的高度差 Δh、平均岩石密度 ρ，看看修正後還剩多少。</p>
+            <div class="fields">
+              <div class="field"><label for="gDelta">實測重力差 Δg（mGal）</label><input id="gDelta" type="number" step="0.001" value="-0.183"></div>
+              <div class="field"><label for="gDh">高度差 Δh（m，較高為正）</label><input id="gDh" type="number" step="0.05" value="0.6"></div>
+              <div class="field"><label for="gRho">岩石密度 ρ（kg/m³）</label><input id="gRho" type="number" step="10" value="2670"></div>
+            </div>
+            <div class="outs">
+              <div class="out"><b id="gOutFA">—</b><span>自由空間修正 C_FA（mGal）</span></div>
+              <div class="out"><b id="gOutBC">—</b><span>布蓋修正 C_BC（mGal）</span></div>
+              <div class="out white"><b id="gOutCorr">—</b><span>修正後 Δg（mGal）</span></div>
+            </div>
+            <div class="callout teal" id="gOutNote" style="margin-top:12px">—</div>
+            <span class="formula">C_FA = 2g₀Δh / R ≈ 0.3086 × Δh (mGal)<br>C_BC = 2πGρΔh ≈ 0.1119 × (ρ/2670) × Δh (mGal)<br>Δg<sub>corr</sub> = Δg + C_FA − C_BC</span>
+            <p class="small muted" style="margin-top:8px">1 mGal = 10⁻⁵ m/s²；G = 6.674×10⁻¹¹ m³kg⁻¹s⁻²、g₀ = 9.80665 m/s²、R = 6.371×10⁶ m，Δh 以公尺計。<br>備註：先前實驗網頁把布蓋修正寫成 2πGρh²（僅為簡化示意）；本頁採標準無限平板近似 2πGρh，是正式計算使用的形式。</p>
+          </div>
+          <div class="card reveal" style="margin-top:16px">
+            <h3>📝 實驗心得：小數點後幾位決定成敗</h3>
+            <ul class="small" style="color:var(--muted)">
+              <li><strong>原點兩次測量不可或缺</strong>：兩次基站讀數的差就是漂移，是後續所有修正的基準。</li>
+              <li><strong>耗時且需要耐心</strong>：每個點要等讀數穩定、連讀五筆；小區域也花了約 92 分鐘。</li>
+              <li><strong>環境因素無所不在</strong>：風、溫度、人員走動、潮汐都會寫進那幾位小數。</li>
+              <li><strong>概念大躍進</strong>：密度從課本名詞變成可以量到的 Δg，但「量到」不等於「解釋完」——沒有高程，就沒有布蓋異常。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 折射震測 ===== -->
+    <div class="panel" data-lab-panel="seismic" role="tabpanel">
+      <div class="lab-grid">
+        <div class="card reveal">
+          <h3>🔊 10/07 折射震測：用走時曲線看穿兩層地層</h3>
+          <p>折射震測利用<strong>臨界折射</strong>：當下層速度 V₂ 大於上層 V₁，入射波在介面的入射角達到臨界角 i<sub>c</sub> = sin⁻¹(V₁/V₂) 時，會沿介面滑行（速度 V₂），並以相同角度回到地表，形成「頭波」。在測線上逐次增加偏移距 x、讀取初達時間，就能得到走時曲線。</p>
+          <span class="formula">直達波：t₁ = x / V₁<br>折射波：t₂ = x / V₂ + 2z·√(V₂² − V₁²) / (V₁V₂)<br>交叉距離：x<sub>cross</sub> = 2z·√((V₂ + V₁)/(V₂ − V₁))</span>
+          <ol class="steps">
+            <li><strong>布置測線</strong>：在測線上排列檢波器，以敲擊或落重作為震源。</li>
+            <li><strong>逐次增加偏移距</strong>：記錄不同震源—檢波器距離 x 的初達時間。</li>
+            <li><strong>畫走時曲線</strong>：近距離由直達波主宰（斜率 1/V₁）；遠距離由折射波主宰（斜率 1/V₂）。</li>
+            <li><strong>求地層資訊</strong>：兩段直線交於交叉距離，代入上式可回推上層厚度 z 與速度 V₁、V₂。</li>
+          </ol>
+          <div class="callout">
+            <b>作業6 成績 98 分。</b>我把儀器介紹、原理、資料分析與心得做成互動式網頁，並部署到 GitHub Pages。以下工具是這次原理複習的延伸：改參數、看走時曲線怎麼移動。
+          </div>
+        </div>
+
+        <div>
+          <div class="calc reveal" id="refrCalc">
+            <h3>🧮 兩層折射走時試算</h3>
+            <p class="sub">調整上層速度 V₁、下層速度 V₂、上層厚度 z 與偏移距 x（需 V₂ &gt; V₁）。</p>
+            <div class="fields" style="grid-template-columns:repeat(2,1fr)">
+              <div class="field"><label for="rV1">上層速度 V₁（m/s）</label><input id="rV1" type="number" step="10" min="50" value="400"></div>
+              <div class="field"><label for="rV2">下層速度 V₂（m/s）</label><input id="rV2" type="number" step="50" min="100" value="1600"></div>
+              <div class="field"><label for="rZ">上層厚度 z（m）</label><input id="rZ" type="number" step="0.5" min="0.5" value="8"></div>
+              <div class="field"><label for="rX">偏移距 x（m）</label><input id="rX" type="number" step="1" min="1" value="30"></div>
+            </div>
+            <div class="outs" style="grid-template-columns:repeat(3,1fr)">
+              <div class="out"><b id="rOutIc">—</b><span>臨界角 i_c（°）</span></div>
+              <div class="out"><b id="rOutCross">—</b><span>交叉距離 x_cross（m）</span></div>
+              <div class="out"><b id="rOutTc">—</b><span>交叉點走時（ms）</span></div>
+              <div class="out amber"><b id="rOutDir">—</b><span>直達波 t₁（ms）</span></div>
+              <div class="out amber"><b id="rOutHead">—</b><span>折射波 t₂（ms）</span></div>
+              <div class="out white"><b id="rOutFirst">—</b><span>初達波（先到達）</span></div>
+            </div>
+            <div class="chart-box">
+              <svg id="refrChart" viewBox="0 0 760 400" role="img" aria-label="折射震測走時曲線：直達波與折射波的直線，交點為交叉距離"></svg>
+              <p class="chart-cap" id="refrCap">示意走時圖：直線斜率分別為 1/V₁ 與 1/V₂。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ PRACTICE ============ -->
+<section class="sec slide-sec" id="practice" data-title="互動實作">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">04 / INTERACTIVE LAB</span>
+      <h2>把公式變成可以拉動的東西</h2>
+      <p class="lead">三個課堂重點的互動版本：用滑桿看 PGV 衰減式怎麼隨距離與規模變化；用零常彈簧設計器感受 μGal 有多小；再回頭檢查作業裡「背斜是正的、上盤是正的」這兩個答案。</p>
+    </div>
+
+    <!-- ===== PGV ===== -->
+    <div class="card reveal">
+      <h3>🌋 爆炸地震學：近地表爆炸 PGV 衰減試算</h3>
+      <p class="small">依梁文宗老師演講整理的經驗式（TAIGER 岩盤測站資料反演）：<span class="mono" style="color:#dff7f3">log₁₀(PGV_h) = a·log₁₀(X) + bX + c·M_L + d</span>，其中 a = −1.41、c = 1.16、d = −6.63；<strong>b 值未列於投影片，因此 bX 項不計入</strong>。X 為距離（km）、M<sub>L</sub> 為區域規模、PGV<sub>h</sub> 為水平峰值地面速度（m/s）。</p>
+      <div class="lab-grid" style="margin-top:12px">
+        <div>
+          <div class="slider-row">
+            <label for="pgvDist">距離 X（km，對數刻度）</label><output id="pgvDistOut" for="pgvDist">10.0 km</output>
+            <input id="pgvDist" type="range" min="-1" max="3" step="0.01" value="1">
+          </div>
+          <div class="slider-row">
+            <label for="pgvMl">區域規模 M<sub>L</sub></label><output id="pgvMlOut" for="pgvMl">2.38</output>
+            <input id="pgvMl" type="range" min="1" max="5" step="0.01" value="2.38">
+          </div>
+          <div class="preset-row" aria-label="預設情境">
+            <button class="preset" type="button" data-x="10" data-ml="2.38">2014 高雄氣爆 M_L 2.38｜X = 10 km</button>
+            <button class="preset" type="button" data-x="0.5" data-ml="2">近場 0.5 km｜M_L 2</button>
+            <button class="preset" type="button" data-x="100" data-ml="3.5">遠場 100 km｜M_L 3.5</button>
+          </div>
+          <div class="outs" style="grid-template-columns:repeat(2,1fr)">
+            <div class="out"><b id="pgvOut">—</b><span>PGV_h（m/s）</span></div>
+            <div class="out amber"><b id="pgvCm">—</b><span>PGV_h（cm/s）</span></div>
+            <div class="out violet"><b id="pgvLog">—</b><span>log₁₀(PGV_h)</span></div>
+            <div class="out white"><b id="pgvML">—</b><span>M_L（區域規模）</span></div>
+          </div>
+          <div class="callout" style="margin-top:12px">
+            <b>怎麼讀這張圖？</b> 固定 M<sub>L</sub> 時，距離每增加 10 倍，PGV 乘上 10<sup>−1.41</sup> ≈ 0.039（衰減很快）；固定距離時，M<sub>L</sub> 每增加 1，PGV 乘上 10<sup>1.16</sup> ≈ 14.5 倍。圖上五條虛線是 M<sub>L</sub> = 1–5 的參考線；把 M<sub>L</sub> 設為 2.38 並在 10 km 附近，可以體會當初如何用衰減線「夾」出高雄氣爆的規模。
+          </div>
+          <p class="small muted" style="margin-top:8px">限制：公式由岩盤測站建立，套用到西部平原要保守；炸藥量與 M<sub>L</sub> 也不是簡單正比。</p>
+        </div>
+        <div>
+          <div class="chart-box">
+            <svg id="pgvChart" viewBox="0 0 760 468" role="img" aria-label="PGV 隨距離衰減圖：五條不同區域規模的參考線與目前設定的資料點"></svg>
+            <p class="chart-cap">縱軸：PGV<sub>h</sub>（m/s，對數刻度）；橫軸：距離 X（km，對數刻度）。橘色點為目前設定。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SPRING + Q&A ===== -->
+    <div class="lab-grid" style="margin-top:18px">
+      <div class="calc reveal" id="springCalc">
+        <h3>🔩 零常彈簧設計器：用彈簧量重力</h3>
+        <p class="sub">F = mg（牛頓第二定律）＝ kx（胡克定律），所以 k = mg / x。若把質量 m 掛在彈簧 k 下當作重力儀：重力改變 Δg 時，伸長量改變 Δx = m·Δg / k —— k 越小、m 越大，Δg 造成的位移就越明顯。</p>
+        <div class="spring-box" aria-hidden="true">
+          <svg id="springSvg" viewBox="0 0 420 214"></svg>
+        </div>
+        <div class="fields" style="grid-template-columns:repeat(3,1fr)">
+          <div class="field"><label for="sM">質量 m（kg）</label><input id="sM" type="number" step="0.01" min="0.001" value="0.1"></div>
+          <div class="field"><label for="sK">彈簧常數 k（N/m）</label><input id="sK" type="number" step="1" min="0.1" value="20"></div>
+          <div class="field"><label for="sDg">重力變化 Δg（μGal）</label><input id="sDg" type="number" step="0.1" min="0" value="1"></div>
+        </div>
+        <div class="outs" style="grid-template-columns:repeat(2,1fr)">
+          <div class="out white"><b id="sOutF">—</b><span>重量 F = mg（N）</span></div>
+          <div class="out"><b id="sOutX">—</b><span>平衡伸長 x = F/k（mm）</span></div>
+          <div class="out amber"><b id="sOutDx">—</b><span>每 1 μGal 的伸長變化 Δx（nm）</span></div>
+          <div class="out violet"><b id="sOutRes">—</b><span>若可讀到 1 nm，對應的 Δg（μGal）</span></div>
+        </div>
+        <p class="small muted" style="margin-top:10px">1 μGal = 10⁻⁸ m/s²、1 Gal = 10⁻² m/s²。真實相對重力儀（如 LaCoste–Romberg 型）以零長彈簧與光學放大達到微 Gal 級解析度——這正是課堂作業「為什麼彈簧可以量重力」的工程版本。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>🧠 三個追問：AI 給的答案，再想一下</h3>
+        <p class="small">作業13 要求用 ChatGPT、Gemini、Antigravity、OpenCode 回答三個問題。下方紅色是各 AI 回覆的共同結論，綠色是我對照物理定義後的修正版。</p>
+        <div class="qa" style="margin-top:12px">
+          <div class="qac">
+            <h4><i>Q1</i>零常彈簧是什麼？設計目的與原理？</h4>
+            <div class="ans old"><b>AI 共同答案</b>設計用來量重力的彈簧（如彈簧秤、重力儀遊標簧）；F = mg = kx，故 k = mg/x，微小重力差 Δg 轉成可讀位移。</div>
+            <div class="ans new"><b>檢查後</b>方向正確。更精確地說：零常彈簧（zero-length spring）指預張力使有效長度為零的彈簧，重力儀用它讓週期變長、放大微小位移；重點是 Δx = m·Δg / k，而非只算 k。</div>
+          </div>
+          <div class="qac">
+            <h4><i>Q2</i>布蓋重力異常中，為什麼背斜是正的？</h4>
+            <div class="ans old"><b>AI 共同答案</b>「是（正的）」：背斜上盤為較密古岩向上推，修正後異常值通常為正。</div>
+            <div class="ans new"><b>再想一下</b>布蓋異常是觀測重力做完修正後，與理論值比較的「剩餘」；正負反映的是地下剩餘密度（觀測密度高於布蓋密度為正）。高密度岩層上拱的背斜可出現正異常；但若背斜核部是低密度沉積物或鹽丘，也可能出現負異常。<strong>「背斜」本身不決定正負，密度對比才決定。</strong></div>
+          </div>
+          <div class="qac">
+            <h4><i>Q3</i>布蓋重力異常中，為什麼斷層上盤是正的？</h4>
+            <div class="ans old"><b>AI 共同答案</b>「是（正的）」：逆斷層上盤（hanging wall）相對下盤向上移動，位移為正。</div>
+            <div class="ans new"><b>再想一下</b>「上盤向上」是幾何與運動學的描述，不是重力異常的正負。逆斷層若把高密度老岩帶到上盤，可造成局部正異常；若上盤由低密度岩層組成，也可能偏負。要判斷正負，需要知道<strong>斷層兩側的密度對比與滑移量</strong>，再順推（forward modeling）比對觀測。</div>
+          </div>
+        </div>
+        <div class="callout teal" style="margin-top:12px">
+          <b>這份作業最大的收穫：</b>AI 很擅長給出「看起來合理」的短答，但「是（正的）」把不同概念（運動方向 vs. 重力異常正負）混在一起。追問「為什麼」、回到定義與密度對比，才是把作業變成學習的關鍵。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ STL ============ -->
+<section class="sec slide-sec" id="stl" data-title="琉球 STL">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">05 / 3D TERRAIN PIPELINE</span>
+      <h2>琉球 3D 地形 STL：把地形資料變成手上的一座島弧</h2>
+      <p class="lead">作業5 要我們做出 3D 列印所需的 STL 檔。這份作品從 pyGMT 的全球地形資料出發，經過填補、降採樣、投影與三角網格化，最後輸出可以切片列印的封閉模型。</p>
+    </div>
+    <div class="stl-grid">
+      <div class="reveal">
+        <div class="stl-stage" id="stlStage">
+          <canvas id="stlCanvas" aria-label="琉球弧地形 3D 示意模型：可拖曳旋轉，呈現島弧、海溝與陸棚的起伏"></canvas>
+          <span class="stl-badge">示意模型 · 程序化地形（非真實 DEM 網格）</span>
+          <span class="stl-hint">拖曳可旋轉 ⟲</span>
+          <span class="stl-legend"><i></i>海溝 → 陸棚 → 島弧</span>
+        </div>
+        <div class="stl-ctrl">
+          <label for="stlExag">垂直誇大 <b class="mono" id="stlExagOut" style="color:#fff">6.0×</b></label>
+          <input id="stlExag" type="range" min="1" max="12" step="0.5" value="6" aria-label="垂直誇大倍率">
+          <label><input type="checkbox" id="stlSpin" checked> 自動旋轉</label>
+          <button class="btn btn-g btn-sm" type="button" id="stlReset">重設視角</button>
+        </div>
+        <p class="small muted" style="margin-top:10px">左圖用程式生成的地形場示意琉球弧：西北側是東海陸棚與沖繩海槽，中間是弧形排列的島嶼，東南側是深達數千公尺的海溝。把垂直誇大從 1× 拉到 12×，可以看到列印前必須拿捏的參數：太誇大，山脈變尖刺；太小，模型只剩一片平板。</p>
+      </div>
+      <div class="card reveal">
+        <h3>🏔 從 15″ 地形 DEM 到封閉三角網格</h3>
+        <p class="small">管線檔案：<span class="mono">ryukyu_stl_pipeline.py</span>（numpy + pyGMT，二進位 STL 由 Python 標準庫 <span class="mono">struct</span> 直接寫出）。</p>
+        <ol class="pipe">
+          <li><b>載入 DEM</b>：<span class="mono">load_earth_relief(resolution="15s", region=[122, 132, 24, 31])</span>，同時包含陸地高程與海洋測深。</li>
+          <li><b>填補 nodata</b>：以有限值的中位數填補 NaN／Inf，避免網格破洞。</li>
+          <li><b>降採樣</b>：每邊最多 <span class="mono">MAX_SAMPLES = 240</span> 點，控制頂點與面數。</li>
+          <li><b>局部等距投影</b>：以區域中心為原點，把經緯度換算成公尺座標。</li>
+          <li><b>換算 mm 與垂直誇大</b>：模型 X 方向寬 <span class="mono">200 mm</span>，高度以 <span class="mono">6 倍</span> 誇大。</li>
+          <li><b>建立 watertight 網格</b>：上表面（含海底）＋底板＋四面側牆全部接合，沒有開口。</li>
+          <li><b>輸出與檢查</b>：二進位 <span class="mono">ryukyu_terrain.stl</span> 與 <span class="mono">ryukyu_terrain_meta.txt</span>，再用 PrusaSlicer／Bambu Studio 切片預覽。</li>
+        </ol>
+        <div class="param-chips">
+          <code>REGION=[122.0, 132.0, 24.0, 31.0]</code>
+          <code>RESOLUTION="15s"</code>
+          <code>MAX_SAMPLES=240</code>
+          <code>PRINT_WIDTH_MM=200.0</code>
+          <code>VERTICAL_EXAGG=6.0</code>
+        </div>
+        <div class="fact-row" style="grid-template-columns:repeat(3,1fr)">
+          <div class="fact"><b>80,640</b><span>頂點（240×168×2）</span></div>
+          <div class="fact"><b>161,276</b><span>三角面（含底板與側牆）</span></div>
+          <div class="fact teal"><b>≈ 7.7 MB</b><span>二進位 STL 估計大小</span></div>
+        </div>
+        <p class="small muted">＊以 240×168 網格估算：上表面與底板各 2(N<sub>x</sub>−1)(N<sub>y</sub>−1) 個面，四面側牆各 2(N−1) 個面，每個三角面在二進位 STL 佔 50 bytes。實際網格尺寸依 pyGMT 回傳的 DEM 為準。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+          <a class="btn btn-g btn-sm" href="../ryukyu_stl_pipeline.py" download>⬇ 下載 ryukyu_stl_pipeline.py</a>
+          <a class="btn btn-g btn-sm" href="#works">看其他作品 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPICS ============ -->
+<section class="sec slide-sec" id="topics" data-title="主題課程">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">06 / OTHER TOPICS</span>
+      <h2>其他主題課程：板塊、地圖、均衡與 AI 工具</h2>
+      <p class="lead">除了三場演講與兩場實驗，這學期還有很多「一週就帶走一個能力」的主題課。以下挑出六個代表。</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal">
+        <span class="tag t-course">作業2｜93 分・作業4｜90 分</span>
+        <h3 style="margin-top:10px">🗺 板塊構造與板塊交界帶</h3>
+        <p>從「閱讀地球 Reading the Earth」與板塊構造學說出發，用 PyGMT 選一段板塊交界帶：地形當底圖、A–B 剖面把地震依三段深度上色、大小表示規模，深度軸到 700 km，並標比例尺、圖例與 VE。</p>
+        <p class="small muted">圖說練習：Claim（看到什麼）— Evidence（哪些特徵支持）— Reasoning（為什麼）。哪些地方「不符合」或「還缺資料」，也要寫出來。</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag t-course">作業4</span>
+        <h3 style="margin-top:10px">🧩 期中考：5 題選 3 題＋口試＋拼圖</h3>
+        <p>10/28 的期中考不是單純選擇題：筆試 5 題選 3 題、口試與板塊拼圖；10:45 起還要用 <strong>CLIL</strong>（學科內容與語言整合學習）方式報告作業1，練習用英文介紹地球科學。</p>
+        <p class="small muted">準備過程讓我第一次認真用英文說出「plate boundary」「subduction zone」這些詞，也見識到同學們用拼圖理解板塊運動的創意。</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag t-talk">11/04・11/11</span>
+        <h3 style="margin-top:10px">🧲 重力探勘概念：大地均衡與兩種異常</h3>
+        <p>作業8 問了兩個核心問題：大地均衡的假說與模型是什麼？台灣是否達到均衡、證據為何？以及自由空間異常與布蓋異常怎麼得到、為什麼要呈現、兩者如何使用？</p>
+        <p class="small muted">自由空間異常 ≈ 觀測 g 只做高度修正後與理論 g 的差，反映地形與地下質量補償；布蓋異常再扣掉地形岩石質量，突出地下密度的側向變化。</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag t-course">11/11</span>
+        <h3 style="margin-top:10px">🤗 Hugging Face：Spaces 也是作品集</h3>
+        <p>介紹 Models、Datasets、Spaces 三種核心資源：如何找模型、用 <span class="mono">transformers</span> 推論、用 <span class="mono">datasets</span> 下載資料，以及靜態 Space 的部署。純 HTML/CSS/JS 的網頁也能放上 Hugging Face。</p>
+        <p class="small muted">「AI 民主化」不是口號：免費的模型、資料與展示空間，讓學生作品可以被全世界看到。</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag t-hw">每週工作流</span>
+        <h3 style="margin-top:10px">🛠 AI 工具鏈：從問答到 AI 代理人</h3>
+        <p>這學期依序安裝並實作：Antigravity IDE（製作網頁）、OpenCode（命令列 AI 代理人）、Hermes Agent、Obsidian（第二大腦資料庫）、GitHub 與 GitHub Pages。此外，ChatGPT 與 Gemini 負責問答與資料整理。</p>
+        <p class="small muted">11/04 的 GitHub 使用說明（含 token 申請）與 11/25 的「Vibe Coding」教學，讓「做一個網頁」從偶爾為之變成每週日常。</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag t-talk">12/29・12/30・01/06</span>
+        <h3 style="margin-top:10px">🔭 寫在期末之後：接下來的事</h3>
+        <p>12/29 蘇恆毅「從地震波到矽谷：地球科學與軟體工程的跨界分享會」；12/30 臺大郭陳澔教授「地球物理在碳封存與地熱的角色」；1/6 參訪中央氣象署地震測報中心。</p>
+        <p class="small muted">期末不是結束：碳封存、地熱、地震預警與防災，都是地球物理接下來要回答的現實問題。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ WORKS & GRADES ============ -->
+<section class="sec slide-sec" id="works" data-title="作品與成績">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">07 / WORKS &amp; GRADES</span>
+      <h2>作品傳送門與成績一覽</h2>
+      <p class="lead">這學期的作業大多以「GitHub Pages 互動網頁＋AI 對話紀錄」繳交。底下精選六件作品；若你是在本機開啟這個資料夾，連結會直接連到隔壁的作品資料夾（可在 <span class="mono">REPORT_CONFIG.links</span> 改成已部署的網址）。</p>
+    </div>
+
+    <div class="works">
+      <a class="work reveal" href="../zero-spring-web/index.html" data-link="zero" target="_blank" rel="noopener">
+        <div class="top"><span class="tag t-hw">作業13</span><span class="score">進行中</span></div>
+        <strong>零常彈簧 × 重力測量</strong>
+        <span>F = mg = kx 的互動試算、布蓋重力異常的正負，以及三個追問的 AI 對話紀錄。</span>
+        <em>開啟作品 →</em>
+      </a>
+      <a class="work reveal" href="../gravity-survey-web/index.html" data-link="gravity" target="_blank" rel="noopener">
+        <div class="top"><span class="tag t-lab">作業12</span><span class="score">進行中</span></div>
+        <strong>相對重力測勘實驗</strong>
+        <span>12/02 校園實驗的理論基礎、原點重複測量、修正流程與互動試算工具。</span>
+        <em>開啟作品 →</em>
+      </a>
+      <a class="work reveal" href="../explosion-seismology-web/index.html" data-link="explosion" target="_blank" rel="noopener">
+        <div class="top"><span class="tag t-talk">作業9</span><span class="score">95 分</span></div>
+        <strong>爆炸地震學：近地表爆炸 PGV 衰減</strong>
+        <span>梁文宗老師演講的完整紀錄、北韓核試與 TAIGER 炸測資料，以及可調整距離與規模的衰減試算。</span>
+        <em>開啟作品 →</em>
+      </a>
+      <a class="work reveal" href="#labs" data-goto-lab="seismic">
+        <div class="top"><span class="tag t-lab">作業6</span><span class="score">98 分</span></div>
+        <strong>折射震測實驗心得網頁</strong>
+        <span>儀器介紹、臨界折射原理、走時曲線資料分析與心得；互動走時試算位於本頁「兩場實驗」。</span>
+        <em>前往試算 →</em>
+      </a>
+      <a class="work reveal" href="../ryukyu_stl_pipeline.py" download>
+        <div class="top"><span class="tag t-course">作業5</span><span class="score">92 分</span></div>
+        <strong>琉球地形 3D 列印 STL 管線</strong>
+        <span>從 earth_relief 15″ DEM 到 watertight 二進位 STL 的 Python 管線，可下載後在 Colab 執行。</span>
+        <em>下載原始碼 ↓</em>
+      </a>
+      <a class="work reveal" href="#ai">
+        <div class="top"><span class="tag t-course">作業1・4・7・8</span><span class="score">90–93 分</span></div>
+        <strong>課程介紹、板塊構造、重力探勘概念</strong>
+        <span>水彩風格課程介紹網頁、板塊交界帶 PyGMT 地圖、重力探勘計算與自由空間／布蓋異常學習單。</span>
+        <em>看 AI 工作流 →</em>
+      </a>
+    </div>
+
+    <h3 class="subhead reveal"><span class="ico">📊</span>作業與成績一覽（eeclass 2026-12-21 檢視）</h3>
+    <div class="score-layout">
+      <div class="card reveal">
+        <div class="score-stats">
+          <div class="out"><b id="stAvg" style="color:var(--teal)">—</b><span>已評分加權平均（滿分 100）</span></div>
+          <div class="out"><b id="stCount" style="color:#fff">—</b><span>已評分項目／總項目</span></div>
+          <div class="out"><b id="stBest" style="color:var(--amber)">—</b><span>最高分</span></div>
+        </div>
+        <div class="bars" id="scoreBars" aria-label="已評分作業長條圖"></div>
+        <p class="small muted" style="margin-top:12px">已評分項目合計權重 45%，加權平均 92.84 分；全部 15 項作業權重合計 78%（其餘配分不在作業列表中）。虛線代表尚未評分或尚未開放。</p>
+      </div>
+      <div class="card reveal">
+        <div class="tbl-wrap">
+          <table class="tbl" id="gradeTable">
+            <thead><tr><th>項次</th><th>作業</th><th>期限</th><th class="r">權重</th><th class="r">成績</th><th>狀態</th></tr></thead>
+            <tbody id="gradeBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI WORKFLOW ============ -->
+<section class="sec" id="ai" data-title="AI 工作流">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">08 / AI WORKFLOW</span>
+      <h2>這份期末報告是怎麼做出來的</h2>
+      <p class="lead">作業14 的提示詞是：「整理本學期所有課程、演講、實驗的學習內容與心得，採用 muse.ai 製作成互動式網頁與影片（上傳 YouTube）」。我把這句話拆成一條可檢查的六步工作流，由 AI 協作、由我查核。</p>
+    </div>
+
+    <div class="flow">
+      <div class="step reveal"><b>STEP 01 · COLLECT</b><strong>蒐集原始資料</strong><span>從已登入的 eeclass 課程活動頁、作業列表與作業說明，取得完整時間軸、15 項作業權重與成績，以及 12/02 重力實驗的原始 CSV。</span></div>
+      <div class="step reveal"><b>STEP 02 · SUMMARIZE</b><strong>整理與摘要</strong><span>把 90 項上課教材、三場演講的投影片與紀錄，整理成時間軸、公式表與關鍵數字；每個數字都回到原始教材對照。</span></div>
+      <div class="step reveal"><b>STEP 03 · NARRATE</b><strong>規劃敘事</strong><span>決定受眾（課堂師生）與主軸（觀測 → 處理 → 解釋 → 反思），把資料排成 14 段影片腳本與 11 個網頁章節。</span></div>
+      <div class="step reveal"><b>STEP 04 · BUILD</b><strong>製作互動網頁</strong><span>以單一 HTML 檔完成深色地球物理風格頁面，內含 SVG 圖表、重力／折射／PGV／彈簧試算器與 Canvas 3D 示意，不依賴任何外部 CDN。</span></div>
+      <div class="step reveal"><b>STEP 05 · PRODUCE</b><strong>產出影片</strong><span>edge-tts 繁中神經語音旁白 → Playwright 截取 1920×1080 投影片 → ffmpeg 合成 H.264/AAC MP4，並同步輸出 SRT 字幕與海報圖。</span></div>
+      <div class="step reveal"><b>STEP 06 · VERIFY</b><strong>查核與上傳</strong><span>逐項核對日期、成績、公式與數字；用瀏覽器實測互動與響應式版面；最後由我上傳到 muse.ai 與 YouTube，並把連結嵌回本頁。</span></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card reveal">
+        <h3>🧰 這學期用過的 AI 與資料工具</h3>
+        <div class="tool-chips" style="margin-top:10px">
+          <span class="tool"><b>Antigravity IDE</b>｜作業1 課程網頁</span>
+          <span class="tool"><b>OpenCode</b>｜作業7、本報告</span>
+          <span class="tool"><b>ChatGPT</b>｜概念追問</span>
+          <span class="tool"><b>Gemini</b>｜STL 管線草稿</span>
+          <span class="tool"><b>Hermes Agent</b>｜本機 AI 代理人</span>
+          <span class="tool"><b>Obsidian</b>｜課程筆記資料庫</span>
+          <span class="tool"><b>Hugging Face</b>｜Models・Datasets・Spaces</span>
+          <span class="tool"><b>PyGMT</b>｜地圖與地形 DEM</span>
+          <span class="tool"><b>GitHub Pages</b>｜作品部署</span>
+          <span class="tool"><b>edge-tts</b>｜影片旁白</span>
+          <span class="tool"><b>Playwright</b>｜投影片截圖</span>
+          <span class="tool"><b>ffmpeg</b>｜影片合成與字幕</span>
+          <span class="tool"><b>muse.ai</b>｜互動網頁與影片</span>
+        </div>
+        <h3 style="margin-top:18px">🤝 我的三條協作原則</h3>
+        <ul class="small" style="color:var(--muted)">
+          <li><strong>先給資料，再提問</strong>：把課堂筆記、投影片與原始數據一起交給 AI，而不是只問「幫我寫報告」。</li>
+          <li><strong>要求可驗證</strong>：公式要有出處、數字要能回到 CSV 或投影片；不確定的地方標「未列於投影片」，不硬湊答案。</li>
+          <li><strong>保留對話紀錄</strong>：作業3 教我，提問的過程本身就是學習軌跡；AI 說錯的地方，正是我補強觀念的入口。</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>💬 作業14 的提示詞與我的補充</h3>
+        <pre class="prompt">12/23 有一個期末報告，報告要求的內容如下：
+整理本學期所有課程、演講、實驗等的學習內容與心得。
+採用 muse.ai 製作成互動式網頁與影片（上傳 YouTube）。
+
+我會將這學期上課的內容與我做過的作業提供給你，
+請你幫我製作出互動式網頁與影片，讓我在期末報告時
+可以用這兩作品進行口頭報告。</pre>
+        <p class="small" style="margin-top:12px;color:#dbe6f8"><strong>我在實作時額外要求：</strong></p>
+        <ul class="small" style="color:var(--muted)">
+          <li>時間軸、作業名稱、權重與成績必須與 eeclass 一致（2026-12-21 檢視）。</li>
+          <li>演講、實驗與公式需區分「原始資料」與「我的反思」。</li>
+          <li>AI 的舊答案（如背斜、上盤必為正）必須被標示並重新檢查。</li>
+          <li>成品要能離線開啟，不依賴外部字型或 CDN；YouTube 與 muse.ai 連結留成可填的設定常數。</li>
+        </ul>
+        <div class="callout teal" style="margin-top:12px"><b>AI 使用聲明：</b>本報告的網頁程式、影片腳本、旁白與影片剪輯由 OpenCode（AI 協作代理）協助產出；所有內容由本人審閱與核對，muse.ai 與 YouTube 之上傳由本人操作。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section class="sec slide-sec" id="reflection" data-title="學習心得">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">09 / REFLECTION</span>
+      <h2>這學期改變我的四件事</h2>
+      <p class="lead">回頭看 9 月 9 日的自己，那時候我只想「把作業交出去」；現在比較想問的是「這個數字怎麼來的、可不可信、還缺什麼」。</p>
+    </div>
+    <div class="reflect">
+      <div class="rf reveal" data-n="01">
+        <h3>從急著找答案，到先問對問題</h3>
+        <p>零常彈簧作業裡，四個 AI 都給了我「是（正的）」的答案；如果就這樣交出去，作業完成了，概念卻還是錯的。追問「為什麼」之後，我才真正搞懂布蓋異常的正負是密度對比的問題，而不是背斜或上盤的名字。提問的品質，決定學習的深度。</p>
+      </div>
+      <div class="rf reveal" data-n="02">
+        <h3>從把數字代入公式，到重視資料怎麼被處理乾淨</h3>
+        <p>梁文宗老師的 PGV 曲線背後，是去除儀器響應、SNR 篩選與高斯濾波；羅祐宗老師的重力資料背後，是頭尾回基站才能算出的漂移率。12/02 那 0.18 mGal 若沒有高程，什麼都不能說。資料處理不是苦工，而是結論能不能站得住腳的關鍵。</p>
+      </div>
+      <div class="rf reveal" data-n="03">
+        <h3>從只用一個工具，到組合一套工作流</h3>
+        <p>這學期我用了 Antigravity、OpenCode、Hermes、Obsidian、Hugging Face、PyGMT 與 GitHub Pages。最重要的不是學會幾個軟體，而是知道每個工具在流程中的位置：AI 負責發想與加速，程式負責計算與驗證，網頁負責表達，而我負責判斷與負責。</p>
+      </div>
+      <div class="rf reveal" data-n="04">
+        <h3>地球物理是一門用證據說話的學問</h3>
+        <p>北韓核試的爆炸分量是 42%、2014 高雄氣爆是 M<sub>L</sub> 2.38、重力異常的正負要看密度對比——這些數字都不是「大概」，而是有方法、有假設、也有誤差與限制。老師們願意在演講裡誠實說出限制，是我最想帶走的科學態度。</p>
+      </div>
+    </div>
+    <div class="quote reveal">
+      「跨領域不是否定過去，而是帶著既有的專業，換個戰場解決問題。」<br>
+      <span class="muted small" style="font-size:.86rem">當我把這句話套回這學期——帶著板塊構造、震測與重力的觀測思維，換到 AI 與程式的工作流裡，期中考時讓我頭痛的公式，慢慢變成了可以動手做的作品。</span>
+      <cite>—— 王禹翔（2026.11.25），也是我這學期最喜歡的一句話</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFS ============ -->
+<section class="sec" id="refs" style="padding-bottom:10px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">10 / REFERENCES</span>
+      <h2>參考資料與延伸連結</h2>
+    </div>
+    <div class="refs reveal">
+      <div>臺北市立大學 eeclass｜地球物理通論（55106）課程活動、作業列表與作業說明（2026-12-21 檢視）。</div>
+      <div>eeclass 作業附件｜<span class="mono">1202_station_means.csv</span>、<span class="mono">1202_readings.csv</span>、<span class="mono">1202_station_means---重力資料處理.csv</span>。</div>
+      <div>梁文宗（2026.11.18）《爆炸地震學》演講；個人紀錄與心得：<a href="../explosion-seismology-web/report.md" target="_blank" rel="noopener">explosion-seismology-web/report.md</a>。</div>
+      <div>王禹翔（2026.11.25）《走一條沒被定義的路：地科人的職涯求生筆記與跨界冒險之旅》演講。</div>
+      <div>羅祐宗（2026.12.09）《重力資料處理與重力探勘》演講；教材《重力探勘：原理、資料處理、實習與應用》：<a href="https://oceanicdayi.github.io/2026_UTaipei_Gravity_Exploration/index.html" target="_blank" rel="noopener">oceanicdayi.github.io/2026_UTaipei_Gravity_Exploration</a>。</div>
+      <div>課程教材｜《地下有什麼？｜震波探究實驗室》、《折射震測原理與公式推導》線上錄影、《板塊構造學說》、《閱讀地球 Reading the Earth》。</div>
+      <div>琉球 STL 管線｜<a href="../ryukyu_stl_pipeline.py" download>ryukyu_stl_pipeline.py</a>（pyGMT + numpy，二進位 STL 輸出）。</div>
+      <div>作品網頁｜<a href="../explosion-seismology-web/index.html" data-link="explosion" target="_blank" rel="noopener">爆炸地震學互動網頁</a>、<a href="../gravity-survey-web/index.html" data-link="gravity" target="_blank" rel="noopener">相對重力測勘網頁</a>、<a href="../zero-spring-web/index.html" data-link="zero" target="_blank" rel="noopener">零常彈簧網頁</a>。</div>
+      <div>期末報告範例｜陳達毅老師「地球物理期末報告」影片（4:30）：<a href="https://youtu.be/s6rblY8D3Yo" target="_blank" rel="noopener">youtu.be/s6rblY8D3Yo</a>。</div>
+      <div>作業14 說明與提示詞｜eeclass 地球物理通論（55106），2026-12-23 截止，佔 20%。</div>
+    </div>
+  </div>
+</section>
+<!-- @@INSERT@@ -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>地球物理通論 · 期末報告</b><br>
+      從地震波到重力場：一學期的觀測筆記<br>
+      報告人：彭可安｜授課教師：陳達毅｜臺北市立大學｜2026.12.23
+    </div>
+    <div>
+      單檔離線網頁 · 無外部 CDN 依賴<br>
+      互動圖表：SVG 與 Canvas 原生繪製<br>
+      <span class="mono">final-report/index.html</span> · 影片 <span class="mono">assets/final-report.mp4</span>
+    </div>
+    <div>
+      內容整理自 eeclass 課程活動、作業說明與三場演講<br>
+      AI 協作產出，內容經本人核對<br>
+      © 2026 彭可安
+    </div>
+  </div>
+</footer>
+
+<!-- 報告模式控制列 -->
+<div id="hud" role="region" aria-label="報告模式控制列">
+  <button type="button" id="hudPrev">← 上一段</button>
+  <span class="hud-title" id="hudTitle">01 / 11</span>
+  <button type="button" id="hudNext">下一段 →</button>
+  <span class="hud-keys">← → 翻頁 · F 全螢幕 · Esc 離開</span>
+  <button type="button" class="exit" id="hudExit">離開</button>
+</div>
+
+<button class="toTop" id="toTop" type="button" aria-label="回到頂端">↑</button>
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   1. 設定常數：上傳 YouTube / muse.ai 後，把網址貼到下面兩個字串即可。
+      - youtubeUrl 留空 → Hero 播放器改用本地 assets/final-report.mp4
+      - museUrl 留空 → 不顯示 muse.ai 按鈕
+      - links 可改成各作品已部署的 GitHub Pages 網址
+   ===================================================================== */
+var REPORT_CONFIG = {
+  youtubeUrl: "",
+  museUrl: "",
+  localVideo: "assets/final-report.mp4",
+  poster: "assets/poster.jpg",
+  srt: "assets/final-report.srt",
+  links: {
+    explosion: "../explosion-seismology-web/index.html",
+    gravity: "../gravity-survey-web/index.html",
+    zero: "../zero-spring-web/index.html"
+  }
+};
+window.REPORT_CONFIG = REPORT_CONFIG;
+
+var $ = function(s, root){ return (root || document).querySelector(s); };
+var $$ = function(s, root){ return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
+function on(el, ev, fn){ if (el) el.addEventListener(ev, fn); }
+function minus(s){ return String(s).replace(/-/g, '−'); }
+function num(el, fallback){ var v = parseFloat(el && el.value); return isFinite(v) ? v : (fallback || 0); }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+/* ============ 2. Hero 影片：YouTube 或本地 MP4 ============ */
+function ytId(url){
+  if (!url) return '';
+  var m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+var heroVideoEl = null;
+function mountVideo(){
+  var slot = $('#videoSlot'); if (!slot) return;
+  var badge = $('#videoSourceBadge'), ytLink = $('#ytLink'), museLink = $('#museLink'), dlMp4 = $('#dlMp4');
+  var id = ytId(REPORT_CONFIG.youtubeUrl);
+  /* 填入 YouTube 後改嵌入播放器；「下載 MP4」按鈕同步隱藏（部署 GitHub Pages 時可不放 146 MB 的 MP4，避免 404） */
+  if (dlMp4) dlMp4.hidden = !!id;
+  if (id) {
+    slot.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1" title="地球物理通論期末報告影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
+    heroVideoEl = null;
+    if (badge) badge.innerHTML = '<i></i>來源：YouTube 嵌入';
+    if (ytLink) { ytLink.href = REPORT_CONFIG.youtubeUrl; ytLink.hidden = false; }
+  } else {
+    slot.innerHTML = '<video id="heroVideoEl" controls preload="metadata" playsinline poster="' + REPORT_CONFIG.poster + '">' +
+      '<source src="' + REPORT_CONFIG.localVideo + '" type="video/mp4">' +
+      '您的瀏覽器不支援影片播放，請 <a href="' + REPORT_CONFIG.localVideo + '">下載 MP4</a>。</video>';
+    heroVideoEl = $('#heroVideoEl');
+    if (badge) badge.innerHTML = '<i></i>來源：本地 MP4（尚未填入 YouTube 連結）';
+  }
+  if (museLink) {
+    if (REPORT_CONFIG.museUrl) { museLink.href = REPORT_CONFIG.museUrl; museLink.hidden = false; }
+    else { museLink.hidden = true; }
+  }
+}
+function applyLinkConfig(){
+  Object.keys(REPORT_CONFIG.links).forEach(function(k){
+    $$('[data-link="' + k + '"]').forEach(function(a){ a.setAttribute('href', REPORT_CONFIG.links[k]); });
+  });
+}
+mountVideo();
+applyLinkConfig();
+on($('#heroPlay'), 'click', function(e){
+  e.preventDefault();
+  var frame = $('#heroVideo'); if (frame) frame.scrollIntoView({behavior:'smooth', block:'center'});
+  if (heroVideoEl) { setTimeout(function(){ var p = heroVideoEl.play(); if (p && p.catch) p.catch(function(){}); }, 420); }
+});
+
+/* ============ 3. 導覽：進度條、active nav、reveal、回到頂端 ============ */
+var progress = $('#progress'), toTop = $('#toTop');
+var navLinks = $$('#navlinks a');
+var navTargets = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+function onScroll(){
+  var h = document.documentElement;
+  var y = h.scrollTop || document.body.scrollTop;
+  var max = h.scrollHeight - h.clientHeight;
+  if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+  if (toTop) toTop.classList.toggle('show', y > 560);
+  var pos = y + 150, current = null;
+  navTargets.forEach(function(t){ if (t && t.offsetTop <= pos) current = t; });
+  navLinks.forEach(function(a, i){ a.classList.toggle('active', current !== null && navTargets[i] === current); });
+  if (document.body.classList.contains('presenting')) syncHud();
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+on(toTop, 'click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+var revealEls = $$('.reveal');
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:0.08, rootMargin:'0px 0px -30px 0px'});
+  revealEls.forEach(function(el){ io.observe(el); });
+} else {
+  revealEls.forEach(function(el){ el.classList.add('in'); });
+}
+
+/* ============ 4. 分頁（演講 / 實驗） ============ */
+function initTabs(tabAttr, panelAttr){
+  var tabs = $$('[' + tabAttr + ']');
+  var panels = $$('[' + panelAttr + ']');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var key = tab.getAttribute(tabAttr);
+      tabs.forEach(function(t){ var on = t === tab; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      panels.forEach(function(p){ p.classList.toggle('active', p.getAttribute(panelAttr) === key); });
+    });
+  });
+}
+initTabs('data-talk-tab', 'data-talk-panel');
+initTabs('data-lab-tab', 'data-lab-panel');
+
+/* 作品卡「前往試算」：先切到折射震測分頁 */
+$$('[data-goto-lab]').forEach(function(a){
+  a.addEventListener('click', function(){
+    var key = a.getAttribute('data-goto-lab');
+    var tab = $('[data-lab-tab="' + key + '"]'); if (tab) tab.click();
+  });
+});
+
+/* ============ 5. 學期時間軸 ============ */
+var TL_CAT_LABEL = { course:'課程', talk:'演講', lab:'實驗', hw:'作業', exam:'考試', future:'未來' };
+var TIMELINE = [
+  { date:'09/09', week:'W1', cats:['course','hw'], extra:['作業1 開放'],
+    title:'地球物理課程介紹：把 AI 帶進課堂',
+    desc:'安裝 Antigravity IDE、OpenCode、Hermes 與 Obsidian；用 PyGMT 畫出第一張地圖、檢查英文發音。作業1「製作地球物理課程介紹網頁」開放（5%，9/23 截止）。' },
+  { date:'09/16', week:'W2', cats:['course','hw'], extra:['作業2 開放'],
+    title:'PyGMT 繪製地圖',
+    desc:'延續 PyGMT 地圖實作。作業2「PyGMT 繪製地圖」開放（5%，9/30 截止）：選一段板塊交界帶，畫地形底圖、A–B 剖面與圖說。' },
+  { date:'09/23', week:'W3', cats:['course','hw'], extra:['口頭報告1', '作業3 開放'],
+    title:'板塊構造學說 × 3D 列印 × 作業1 口頭報告',
+    desc:'板塊構造學說與 3D 列印檔案製作；作業1 口頭報告由彭可安、陳奕恩報告（錄影 19:45）；CLIL Tectonic plates；助教專題研究介紹「如何用地震記錄研究爆炸事件」。作業3「AI 對話紀錄」開放（3%，10/7 截止）。' },
+  { date:'09/30', week:'W4', cats:['course','hw'], extra:['作業4、5 開放'],
+    title:'板塊構造解說與 3D 列印實作',
+    desc:'板塊構造學說學習單、3D 列印程式安裝與檔案製作、「閱讀地球 Reading the Earth」；隨機抽 2 位同學報告作業1（Claim–Evidence–Reasoning，10 分鐘報告＋2 分鐘英文提問）。作業4（3%）、作業5「製作 3D 列印所需 STL 檔案」（5%）開放。' },
+  { date:'10/07', week:'W5', cats:['course','lab','hw'], extra:['作業6 開放'],
+    title:'校園折射震測實驗',
+    desc:'第一節折射震測實驗說明；第二、三節校園實測。教材：「地下有什麼？｜震波探究實驗室」、seismic-inquiry-teaching-slides、折射震測網頁說明。作業6「折射震測實驗心得報告」開放（5%，10/21 截止）。' },
+  { date:'10/14', week:'W6', cats:['course'], extra:['Hermes Agent', 'Vibe Coding'],
+    title:'折射震測原理與公式推導',
+    desc:'建立 AI 代理人與資料庫（Hermes Agent、OpenCode、Obsidian）；臨界折射波公式推導與走時曲線；Vibe Coding 教學與 OpenCode 製作實驗報告；量子電腦演講。' },
+  { date:'10/21', week:'W7', cats:['course'], extra:['期中考說明'],
+    title:'期中複習與 AI 工作流',
+    desc:'製作作業1 報告網頁；說明期中考試題（板塊構造與震測篇）；「低預算到神效率：AI 時代的高性價比工作流指南」；Racing the Waves CWA EEW。' },
+  { date:'10/28', week:'W8', cats:['exam'], extra:['期中考', 'CLIL 報告'],
+    title:'期中考：筆試 5 題選 3 題＋口試＋拼圖',
+    desc:'10:45–12:00 以 CLIL 方式報告作業1；「AI × Earth｜AIMing Data」。「AI × Earth」提醒我們：AI 是工具，地球科學的問題意識才是主角。' },
+  { date:'11/04', week:'W9', cats:['course','hw'], extra:['作業7 開放'],
+    title:'重力探勘（一）（二）',
+    desc:'重力探勘入門：重力異常、自由空間異常、布蓋重力；安裝 OpenCode 與 Antigravity IDE、GitHub 使用說明（含 token 申請）、Antigravity＋OpenCode＋GitHub 實作。作業7「重力探勘計算」開放（5%，12/2 截止）。' },
+  { date:'11/11', week:'W10', cats:['course','hw'], extra:['作業8 開放'],
+    title:'重力探勘 × Hugging Face',
+    desc:'OpenCode 使用與作業7 撰寫說明；Hugging Face 使用說明（Models、Datasets、Spaces；靜態 Space 部署）。作業8「重力探勘概念」開放（5%，11/25 截止）：大地均衡、自由空間與布蓋異常。' },
+  { date:'11/18', week:'W11', cats:['talk','hw'], extra:['作業9 開放'],
+    title:'梁文宗老師演講：爆炸地震學',
+    desc:'中央研究院地科所梁文宗博士：法醫地震學、北韓核試、Pg/Lg 頻譜比、2017 年核試震源反演、TAIGER 炸測、PGV 衰減式與高雄氣爆。作業9「梁文宗老師演講心得」開放（3%，11/25 截止）。' },
+  { date:'11/25', week:'W12', cats:['talk','hw'], extra:['作業10 開放'],
+    title:'王禹翔老師演講：走一條沒被定義的路',
+    desc:'從學術研究、政府專案到商業應用的職涯三階段；Gravity EP01 v3、104 人力銀行；作業討論（震測法探勘、梁文宗演講、重力探勘計算）。作業10「王禹翔老師演講心得」開放（3%，12/2 截止）。' },
+  { date:'12/02', week:'W13', cats:['lab','hw'], extra:['作業11 開放'],
+    title:'09:00 校園重力測勘實驗',
+    desc:'地點：科學館與圖書館之間的草地。相對重力儀 15 個站次（測點 0、2、4…26，再回到 0），每站連續讀取 5 筆。作業11「1202 重力量測實驗紀錄」開放（3%，12/16 截止）。' },
+  { date:'12/09', week:'W14', cats:['talk','hw'], extra:['作業12、13 開放'],
+    title:'羅祐宗博士演講：重力資料處理與重力探勘',
+    desc:'中央大學羅祐宗博士以五個問題講重力探勘的原理、資料處理、實習與應用；《重力探勘：原理、處理、實習、應用》講義與教材網站。作業12「1202 重力測勘實驗心得與資料處理」開放（5%，12/23 截止）；作業13「羅祐宗老師演講心得－與老師給的作業1」開放（3%，12/30 截止）。' },
+  { date:'12/16', week:'W15', cats:['course','hw'], extra:['期末報告製作'],
+    title:'重力實驗資料處理與期末報告製作',
+    desc:'12/02 重力實驗資料處理；羅祐宗老師作業一（零常彈簧、布蓋異常、背斜、上盤的正負）；期末報告製作：用 muse.ai 製作互動式網頁與影片。' },
+  { date:'12/23', week:'W16', cats:['hw'], extra:['作業14', '期末口頭報告'],
+    title:'期末口頭報告（作業14，20%）',
+    desc:'整理本學期所有課程、演講、實驗的學習內容與心得，採用 muse.ai 製作互動式網頁與影片（上傳 YouTube）。這份網頁與影片就是作業14 的成品。' },
+  { date:'12/29–01/06', week:'NEXT', cats:['future'], extra:['課後延伸'],
+    title:'期末之後：演講與參訪',
+    desc:'12/29 10:00 蘇恆毅「從地震波到矽谷：地球科學與軟體工程的跨界分享會」；12/30 臺大郭陳澔教授「地球物理在碳封存與地熱的角色」；1/6 參訪中央氣象署地震測報中心；12/30 作業13 截止。' }
+];
+(function renderTimeline(){
+  var list = $('#timelineList'); if (!list) return;
+  var html = TIMELINE.map(function(it){
+    var tags = it.cats.map(function(c){ return '<span class="tag t-' + c + '">' + TL_CAT_LABEL[c] + '</span>'; }).join('') +
+      (it.extra || []).map(function(x){ return '<span class="tag">' + x + '</span>'; }).join('');
+    return '<article class="tl-item" data-cats="' + it.cats.join(' ') + '">' +
+      '<div class="tl-date"><b>' + it.date + '</b><span>' + it.week + '</span></div>' +
+      '<div class="tl-card"><div class="tl-tags">' + tags + '</div><h3>' + it.title + '</h3><p>' + it.desc + '</p></div>' +
+      '</article>';
+  }).join('');
+  list.innerHTML = html;
+  $$('#tlFilters .chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      $$('#tlFilters .chip').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      var f = btn.getAttribute('data-filter');
+      $$('.tl-item', list).forEach(function(item){
+        item.hidden = !(f === 'all' || (' ' + item.getAttribute('data-cats') + ' ').indexOf(' ' + f + ' ') >= 0);
+      });
+    });
+  });
+})();
+
+/* ============ 6. 12/02 重力資料（來源：eeclass 作業12 附件 1202_station_means.csv） ============ */
+var GRAV = [
+  { seq:1,  st:0,  t:0,    mean:2446.47700, sd:0.00558 },
+  { seq:2,  st:2,  t:376,  mean:2446.44074, sd:0.00196 },
+  { seq:3,  st:4,  t:723,  mean:2446.44010, sd:0.00382 },
+  { seq:4,  st:6,  t:1066, mean:2446.42766, sd:0.00288 },
+  { seq:5,  st:8,  t:1480, mean:2446.42320, sd:0.00405 },
+  { seq:6,  st:10, t:1840, mean:2446.41652, sd:0.00444 },
+  { seq:7,  st:12, t:2257, mean:2446.41380, sd:0.00592 },
+  { seq:8,  st:14, t:2691, mean:2446.39640, sd:0.00793 },
+  { seq:9,  st:16, t:3059, mean:2446.37774, sd:0.00448 },
+  { seq:10, st:18, t:3415, mean:2446.37104, sd:0.01425 },
+  { seq:11, st:20, t:3800, mean:2446.34322, sd:0.00284 },
+  { seq:12, st:22, t:4137, mean:2446.31724, sd:0.00793 },
+  { seq:13, st:24, t:4552, mean:2446.30312, sd:0.00201 },
+  { seq:14, st:26, t:4916, mean:2446.29758, sd:0.00354 },
+  { seq:15, st:0,  t:5499, mean:2446.48124, sd:0.00111 }
+];
+var G0 = 6.674e-11, GRAV_G0 = 9.80665, EARTH_R = 6.371e6;
+var gravBase0 = GRAV[0].mean;
+var gravDrift = GRAV[GRAV.length - 1].mean - gravBase0;
+var gravRate = gravDrift / (GRAV[GRAV.length - 1].t - GRAV[0].t);
+var GRAV_PTS = GRAV.map(function(r, i){
+  var raw = r.mean - gravBase0;
+  var corr = r.mean - gravRate * r.t - gravBase0;
+  return { x: i === GRAV.length - 1 ? 28 : r.st, st: r.st, raw: raw, corr: corr, label: i === GRAV.length - 1 ? '0′' : String(r.st) };
+});
+
+var SVGNS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs, text){
+  var e = document.createElementNS(SVGNS, tag);
+  if (attrs) Object.keys(attrs).forEach(function(k){ e.setAttribute(k, attrs[k]); });
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+function clearSvg(svg){ while (svg && svg.firstChild) svg.removeChild(svg.firstChild); }
+
+/* ---------- 重力圖 ---------- */
+var gravMode = 'corr';
+function drawGravityChart(){
+  var svg = $('#gravityChart'); if (!svg) return;
+  clearSvg(svg);
+  var W = 760, H = 350, L = 66, R = 22, T = 22, B = 52;
+  var PW = W - L - R, PH = H - T - B;
+  var X0 = 0, X1 = 28, Y0 = -0.20, Y1 = 0.03;
+  function px(v){ return L + (v - X0) / (X1 - X0) * PW; }
+  function py(v){ return T + (Y1 - v) / (Y1 - Y0) * PH; }
+  var CORAL = '#ff7a8a', TEAL = '#43d9c6', GRID = 'rgba(126,166,226,.16)', MUT = '#9fb2cf';
+
+  // plot bg
+  svg.appendChild(svgEl('rect', {x:L, y:T, width:PW, height:PH, rx:10, fill:'rgba(3,9,20,.55)', stroke:'rgba(126,166,226,.2)'}));
+  // y grid + labels
+  for (var yv = -0.20; yv <= 0.0001; yv += 0.05) {
+    var yy = py(yv);
+    svg.appendChild(svgEl('line', {x1:L, y1:yy, x2:L + PW, y2:yy, stroke: yv === 0 ? 'rgba(126,166,226,.45)' : GRID, 'stroke-width': yv === 0 ? 1.4 : 1, 'stroke-dasharray': yv === 0 ? '' : '3 4'}));
+    svg.appendChild(svgEl('text', {x:L - 10, y:yy + 4, 'text-anchor':'end', 'font-size':12, fill:MUT, 'font-family':'Consolas, monospace'}, (yv > 0 ? '+' : '') + yv.toFixed(2)));
+  }
+  // x ticks
+  var xt = [0, 4, 8, 12, 16, 20, 24, 28];
+  xt.forEach(function(xv){
+    var xx = px(xv);
+    svg.appendChild(svgEl('line', {x1:xx, y1:T, x2:xx, y2:T + PH, stroke:GRID, 'stroke-width':1}));
+    svg.appendChild(svgEl('text', {x:xx, y:T + PH + 20, 'text-anchor':'middle', 'font-size':12.5, fill:MUT, 'font-family':'Consolas, monospace'}, xv === 28 ? '0′' : String(xv)));
+  });
+  svg.appendChild(svgEl('text', {x:L + PW / 2, y:H - 10, 'text-anchor':'middle', 'font-size':13, fill:'#c7d6ee'}, '測點編號（左端 0 出發 → 右端 0′ 返回基站）'));
+  svg.appendChild(svgEl('text', {x:18, y:T + PH / 2, 'text-anchor':'middle', 'font-size':13, fill:'#c7d6ee', transform:'rotate(-90 18 ' + (T + PH / 2) + ')'}, 'Δg（mGal，相對出發時基站）'));
+
+  var showCorr = gravMode === 'corr';
+  function line(key, color, width, opacity, dash){
+    var pts = GRAV_PTS.map(function(p){ return px(p.x).toFixed(1) + ',' + py(p[key]).toFixed(1); }).join(' ');
+    svg.appendChild(svgEl('polyline', {points:pts, fill:'none', stroke:color, 'stroke-width':width, 'stroke-linejoin':'round', 'stroke-linecap':'round', opacity:opacity, 'stroke-dasharray': dash || ''}));
+  }
+  if (showCorr) { line('raw', CORAL, 1.8, 0.4, '5 5'); line('corr', TEAL, 3.2, 1, ''); }
+  else { line('corr', TEAL, 1.8, 0.4, '5 5'); line('raw', CORAL, 3.2, 1, ''); }
+
+  GRAV_PTS.forEach(function(p, idx){
+    var isBase = (idx === 0 || idx === GRAV_PTS.length - 1);
+    var col = showCorr ? TEAL : CORAL;
+    if (showCorr || idx === GRAV_PTS.length - 1) {
+      svg.appendChild(svgEl('circle', {cx:px(p.x), cy:py(p[showCorr ? 'corr' : 'raw']), r:isBase ? 5.5 : 4.2, fill: isBase ? '#0a1730' : col, stroke: col, 'stroke-width':2}));
+    }
+    if (!showCorr) {
+      svg.appendChild(svgEl('circle', {cx:px(p.x), cy:py(p.raw), r:isBase ? 5.5 : 4.2, fill: isBase ? '#0a1730' : col, stroke: col, 'stroke-width':2}));
+      if (idx === GRAV_PTS.length - 1) svg.appendChild(svgEl('circle', {cx:px(p.x), cy:py(p.corr), r:4, fill:'none', stroke:TEAL, 'stroke-width':2}));
+    }
+  });
+
+  // annotations
+  var pLast = GRAV_PTS[GRAV_PTS.length - 2];
+  var lastKey = showCorr ? 'corr' : 'raw';
+  var ax = px(pLast.x), ay = py(pLast[lastKey]);
+  // 把數值標籤放在測點 26 左側
+  var labelX = ax - 150, labelY = clamp(ay + 38, T + 24, T + PH - 16);
+  svg.appendChild(svgEl('rect', {x: labelX, y: labelY - 18, width: 136, height: 28, rx: 8, fill:'rgba(6,12,24,.94)', stroke: showCorr ? 'rgba(67,217,198,.55)' : 'rgba(255,122,138,.55)'}));
+  svg.appendChild(svgEl('line', {x1: labelX + 136, y1: labelY - 4, x2: ax - 8, y2: ay + 3, stroke: showCorr ? TEAL : CORAL, 'stroke-width':1.2, 'stroke-dasharray':'3 3'}));
+  svg.appendChild(svgEl('text', {x: labelX + 10, y: labelY + 1, 'font-size':12.5, 'font-weight':700, fill:'#fff', 'font-family':'Consolas, monospace'}, '測點26 ' + (showCorr ? pLast.corr : pLast.raw).toFixed(4)));
+
+  // closure annotation (right end)
+  var cRaw = GRAV_PTS[GRAV_PTS.length - 1].raw;
+  var lineY = T + 20;
+  svg.appendChild(svgEl('line', {x1:px(28) - 12, y1:py(showCorr ? 0 : cRaw), x2:px(28) - 12, y2:lineY + 22, stroke:'rgba(255,200,87,.5)', 'stroke-width':1, 'stroke-dasharray':'3 3'}));
+  var cLabel = showCorr ? '閉合後 0.0000' : '閉合差 +0.00424';
+  svg.appendChild(svgEl('rect', {x: L + PW - 148, y: lineY - 16, width: 138, height: 26, rx: 8, fill:'rgba(6,12,24,.92)', stroke:'rgba(255,200,87,.45)'}));
+  svg.appendChild(svgEl('text', {x: L + PW - 79, y: lineY + 2, 'text-anchor':'middle', 'font-size':12.5, 'font-weight':700, fill:'#ffd98a', 'font-family':'Consolas, monospace'}, cLabel));
+
+  // legend
+  var lx = L + 14, ly = T + 20;
+  svg.appendChild(svgEl('line', {x1:lx, y1:ly, x2:lx + 26, y2:ly, stroke: showCorr ? TEAL : CORAL, 'stroke-width':3}));
+  svg.appendChild(svgEl('text', {x:lx + 33, y:ly + 4, 'font-size':12.5, fill:'#dbe6f8'}, showCorr ? '漂移修正後' : '原始差值（未修正）'));
+  svg.appendChild(svgEl('line', {x1:lx, y1:ly + 18, x2:lx + 26, y2:ly + 18, stroke: showCorr ? CORAL : TEAL, 'stroke-width':1.8, 'stroke-dasharray':'5 5', opacity:0.6}));
+  svg.appendChild(svgEl('text', {x:lx + 33, y:ly + 22, 'font-size':12.5, fill:MUT}, showCorr ? '未修正（最大差 0.0038）' : '修正後（對照）'));
+}
+$$('#gravMode button').forEach(function(b){
+  b.addEventListener('click', function(){
+    $$('#gravMode button').forEach(function(x){ x.classList.toggle('active', x === b); });
+    gravMode = b.getAttribute('data-gmode');
+    drawGravityChart();
+  });
+});
+drawGravityChart();
+
+/* ---------- 重力修正試算 ---------- */
+function runGrav(){
+  var dg = num($('#gDelta'), 0), dh = num($('#gDh'), 0), rho = Math.max(0, num($('#gRho'), 2670));
+  var cfa = (2 * GRAV_G0 / EARTH_R) * dh;              // m/s²
+  var cbc = (2 * Math.PI * G0 * rho) * dh;              // m/s²
+  var corr = dg * 1e-5 + cfa - cbc;
+  $('#gOutFA').textContent = (cfa * 1e5).toFixed(3);
+  $('#gOutBC').textContent = (cbc * 1e5).toFixed(3);
+  $('#gOutCorr').textContent = minus((corr * 1e5).toFixed(3));
+  var net = (2 * GRAV_G0 / EARTH_R - 2 * Math.PI * G0 * rho) * 1e5; // mGal per m
+  var note;
+  if (net > 0) {
+    var hEq = -dg / net;
+    note = '以 ρ = ' + rho.toFixed(0) + ' kg/m³ 計，高度每增加 1 m 的淨修正為 <b>' + net.toFixed(4) + ' mGal</b>（自由空間 ' +
+      (2 * GRAV_G0 / EARTH_R * 1e5).toFixed(4) + ' − 布蓋 ' + (2 * Math.PI * G0 * rho * 1e5).toFixed(4) + '）。要讓目前的 Δg（' + minus(dg.toFixed(3)) +
+      ' mGal）歸零，測點需比基站高約 <b>' + minus(hEq.toFixed(2)) + ' m</b>——這就是為什麼沒有高程，就無法解釋重力差。';
+  } else {
+    note = '目前密度設定過高，布蓋修正大於自由空間修正（淨修正 ≤ 0）；請確認 ρ 是否合理（地殼岩石常見 2200–2900 kg/m³）。';
+  }
+  $('#gOutNote').innerHTML = note;
+}
+['gDelta', 'gDh', 'gRho'].forEach(function(id){ on($('#' + id), 'input', runGrav); });
+runGrav();
+
+/* ---------- 折射震測走時圖與試算 ---------- */
+function runRefr(){
+  var v1 = num($('#rV1'), 400), v2 = num($('#rV2'), 1600), z = Math.max(0, num($('#rZ'), 8)), x = Math.max(0, num($('#rX'), 30));
+  var svg = $('#refrChart'), cap = $('#refrCap');
+  var ok = (v1 > 0 && v2 > v1 && z > 0);
+  var outIds = ['rOutIc','rOutCross','rOutTc','rOutDir','rOutHead','rOutFirst'];
+  function setOut(id, v){ $('#' + id).textContent = v; }
+  clearSvg(svg);
+  var W = 760, H = 400, L = 66, R = 24, T = 26, B = 56;
+  var PW = W - L - R, PH = H - T - B;
+  var TEAL = '#43d9c6', AMBER = '#ffc857', CORAL = '#ff7a8a', MUT = '#9fb2cf', GRID = 'rgba(126,166,226,.16)';
+
+  if (!ok) {
+    outIds.forEach(function(id){ setOut(id, '—'); });
+    cap.textContent = '請輸入 V₂ > V₁ > 0 與 z > 0：下層速度必須大於上層，才會產生臨界折射。';
+    svg.appendChild(svgEl('rect', {x:L, y:T, width:PW, height:PH, rx:10, fill:'rgba(3,9,20,.55)', stroke:'rgba(126,166,226,.2)'}));
+    svg.appendChild(svgEl('text', {x:W / 2, y:H / 2 - 6, 'text-anchor':'middle', 'font-size':18, fill:CORAL, 'font-weight':700}, 'V₂ 必須大於 V₁'));
+    svg.appendChild(svgEl('text', {x:W / 2, y:H / 2 + 24, 'text-anchor':'middle', 'font-size':13.5, fill:MUT}, '下層速度較低時，波不會沿介面滑行，就沒有折射波（頭波）。'));
+    return;
+  }
+  var ic = Math.asin(v1 / v2);
+  var xc = 2 * z * Math.sqrt((v2 + v1) / (v2 - v1));
+  var tc = xc / v1;
+  var t1 = x / v1;
+  var tInt = 2 * z * Math.cos(ic) / v1;
+  var t2 = x / v2 + tInt;
+  var xCrit = 2 * z * Math.tan(ic);
+  setOut('rOutIc', (ic * 180 / Math.PI).toFixed(1) + '°');
+  setOut('rOutCross', xc.toFixed(1) + ' m');
+  setOut('rOutTc', (tc * 1000).toFixed(1) + ' ms');
+  setOut('rOutDir', (t1 * 1000).toFixed(1) + ' ms');
+  setOut('rOutHead', (t2 * 1000).toFixed(1) + ' ms');
+  setOut('rOutFirst', Math.abs(t1 - t2) < 1e-6 ? '同時到達' : (t2 < t1 ? '折射波' : '直達波'));
+
+  var xMax = Math.max(xc * 2.2, x * 1.3, 20);
+  var yMax = Math.max(t1, xMax / v2 + tInt, tc) * 1.16;
+  function px(v){ return L + v / xMax * PW; }
+  function py(v){ return T + PH - v / yMax * PH; }
+  svg.appendChild(svgEl('rect', {x:L, y:T, width:PW, height:PH, rx:10, fill:'rgba(3,9,20,.55)', stroke:'rgba(126,166,226,.2)'}));
+  // grid
+  for (var i = 0; i <= 4; i++) {
+    var xv = xMax * i / 4, xx = px(xv), tv = yMax * i / 4, yy = py(tv);
+    svg.appendChild(svgEl('line', {x1:xx, y1:T, x2:xx, y2:T + PH, stroke:GRID, 'stroke-width':1}));
+    svg.appendChild(svgEl('line', {x1:L, y1:yy, x2:L + PW, y2:yy, stroke:GRID, 'stroke-width':1}));
+    svg.appendChild(svgEl('text', {x:xx, y:T + PH + 20, 'text-anchor':'middle', 'font-size':12, fill:MUT, 'font-family':'Consolas, monospace'}, xv.toFixed(xMax >= 60 ? 0 : 1)));
+    svg.appendChild(svgEl('text', {x:L - 10, y:yy + 4, 'text-anchor':'end', 'font-size':12, fill:MUT, 'font-family':'Consolas, monospace'}, (tv * 1000).toFixed(0)));
+  }
+  svg.appendChild(svgEl('text', {x:L + PW / 2, y:H - 10, 'text-anchor':'middle', 'font-size':13, fill:'#c7d6ee'}, '偏移距 x（m）'));
+  svg.appendChild(svgEl('text', {x:18, y:T + PH / 2, 'text-anchor':'middle', 'font-size':13, fill:'#c7d6ee', transform:'rotate(-90 18 ' + (T + PH / 2) + ')'}, '走時 t（ms）'));
+
+  // 折射波：x < xCrit 時尚未形成，以淡虛線示意；x ≥ xCrit 為實際觀測段
+  var xSeg = Math.min(xCrit, xMax);
+  if (xSeg > 0.01) {
+    svg.appendChild(svgEl('line', {x1:px(0), y1:py(tInt), x2:px(xSeg), y2:py(xSeg / v2 + tInt), stroke:AMBER, 'stroke-width':1.6, 'stroke-dasharray':'3 5', opacity:0.35}));
+  }
+  if (xMax > xCrit) {
+    svg.appendChild(svgEl('line', {x1:px(xCrit), y1:py(xCrit / v2 + tInt), x2:px(xMax), y2:py(xMax / v2 + tInt), stroke:AMBER, 'stroke-width':3.2, 'stroke-linecap':'round'}));
+  }
+  // 直達波
+  svg.appendChild(svgEl('line', {x1:px(0), y1:py(0), x2:px(xMax), y2:py(xMax / v1), stroke:TEAL, 'stroke-width':3.2, 'stroke-linecap':'round'}));
+
+  // 交叉點
+  svg.appendChild(svgEl('line', {x1:px(xc), y1:py(tc), x2:px(xc), y2:T + PH, stroke:'#ffffff', 'stroke-width':1.2, 'stroke-dasharray':'4 4', opacity:0.55}));
+  svg.appendChild(svgEl('circle', {cx:px(xc), cy:py(tc), r:7.5, fill:'#0a1730', stroke:'#fff', 'stroke-width':2.5}));
+  var cxLab = clamp(px(xc) + 12, L + 6, L + PW - 190);
+  var cyLab = clamp(py(tc) - 34, T + 8, T + PH - 40);
+  svg.appendChild(svgEl('rect', {x:cxLab, y:cyLab, width:178, height:26, rx:8, fill:'rgba(6,12,24,.94)', stroke:'rgba(255,255,255,.3)'}));
+  svg.appendChild(svgEl('text', {x:cxLab + 10, y:cyLab + 18, 'font-size':12.5, fill:'#fff', 'font-weight':700, 'font-family':'Consolas, monospace'}, 'x_cross = ' + xc.toFixed(1) + ' m'));
+
+  // 目前偏移距 x 的點
+  if (x <= xMax) {
+    var xm = px(x);
+    svg.appendChild(svgEl('line', {x1:xm, y1:T, x2:xm, y2:T + PH, stroke:CORAL, 'stroke-width':1.3, 'stroke-dasharray':'4 4', opacity:0.8}));
+    svg.appendChild(svgEl('circle', {cx:xm, cy:py(t1), r:5, fill:TEAL, stroke:'#04121b', 'stroke-width':2}));
+    if (x >= xCrit) svg.appendChild(svgEl('circle', {cx:xm, cy:py(t2), r:5, fill:AMBER, stroke:'#04121b', 'stroke-width':2}));
+    var boxX = clamp(xm + 12, L + 8, L + PW - 196), boxY = clamp(Math.min(py(t1), py(t2)) + 10, T + 8, T + PH - 56);
+    svg.appendChild(svgEl('rect', {x:boxX, y:boxY, width:184, height:44, rx:8, fill:'rgba(6,12,24,.94)', stroke:'rgba(255,122,138,.5)'}));
+    svg.appendChild(svgEl('text', {x:boxX + 9, y:boxY + 17, 'font-size':12, fill:TEAL, 'font-family':'Consolas, monospace'}, '直達 t₁ = ' + (t1 * 1000).toFixed(1) + ' ms'));
+    svg.appendChild(svgEl('text', {x:boxX + 9, y:boxY + 35, 'font-size':12, fill:AMBER, 'font-family':'Consolas, monospace'}, '折射 t₂ = ' + (t2 * 1000).toFixed(1) + ' ms'));
+  }
+
+  // legend
+  var lx = L + 14, ly = T + 20;
+  svg.appendChild(svgEl('line', {x1:lx, y1:ly, x2:lx + 26, y2:ly, stroke:TEAL, 'stroke-width':3.2}));
+  svg.appendChild(svgEl('text', {x:lx + 33, y:ly + 4, 'font-size':12.5, fill:'#dbe6f8'}, '直達波：t₁ = x / V₁（斜率 1/V₁）'));
+  svg.appendChild(svgEl('line', {x1:lx, y1:ly + 20, x2:lx + 26, y2:ly + 20, stroke:AMBER, 'stroke-width':3.2}));
+  svg.appendChild(svgEl('text', {x:lx + 33, y:ly + 24, 'font-size':12.5, fill:'#dbe6f8'}, '折射波：t₂ = x / V₂ + 2z·cos i_c / V₁（斜率 1/V₂）'));
+
+  var msg = '臨界角 ' + (ic * 180 / Math.PI).toFixed(1) + '°、交叉距離 ' + xc.toFixed(1) + ' m；x < ' + xCrit.toFixed(1) + ' m 時折射波尚未形成（淡虛線）。';
+  if (x < xCrit) msg += ' 目前 x = ' + x.toFixed(1) + ' m 小於臨界距離，折射波還不存在。';
+  else msg += ' 目前 x = ' + x.toFixed(1) + ' m 已大於臨界距離，' + (t2 < t1 ? '折射波先到達。' : '直達波仍先到達。');
+  cap.textContent = msg;
+}
+['rV1', 'rV2', 'rZ', 'rX'].forEach(function(id){ on($('#' + id), 'input', runRefr); });
+runRefr();
+
+/* ---------- PGV 衰減試算 ---------- */
+var PGVA = -1.41, PGVC = 1.16, PGVD = -6.63;
+function pgvOf(x, ml){ return Math.pow(10, PGVA * Math.log10(x) + PGVC * ml + PGVD); }
+function sciHtml(v, d){
+  var s = v.toExponential(d === undefined ? 2 : d).split('e');
+  return s[0] + ' × 10<sup>' + s[1].replace('+', '').replace('-', '−') + '</sup>';
+}
+function drawPgv(){
+  var distR = $('#pgvDist'), mlR = $('#pgvMl'); if (!distR || !mlR) return;
+  var logX = parseFloat(distR.value), ml = parseFloat(mlR.value), x = Math.pow(10, logX);
+  var pgv = pgvOf(x, ml), lp = Math.log10(pgv);
+  $('#pgvDistOut').textContent = (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)) + ' km';
+  $('#pgvMlOut').textContent = ml.toFixed(2);
+  $('#pgvOut').innerHTML = sciHtml(pgv) + ' m/s';
+  $('#pgvCm').innerHTML = sciHtml(pgv * 100) + ' cm/s';
+  $('#pgvLog').textContent = lp.toFixed(2).replace('-', '−');
+  $('#pgvML').textContent = 'M_L ' + ml.toFixed(2);
+
+  var svg = $('#pgvChart'); if (!svg) return;
+  clearSvg(svg);
+  var W = 760, H = 468, L = 70, R = 20, T = 24, B = 54;
+  var PW = W - L - R, PH = H - T - B;
+  var LX0 = -1, LX1 = 3, LY0 = -9, LY1 = -2;
+  function px(lx){ return L + (lx - LX0) / (LX1 - LX0) * PW; }
+  function py(ly){ return T + (LY1 - ly) / (LY1 - LY0) * PH; }
+  var MUT = '#9fb2cf', GRID = 'rgba(126,166,226,.14)';
+  svg.appendChild(svgEl('rect', {x:L, y:T, width:PW, height:PH, rx:10, fill:'rgba(3,9,20,.55)', stroke:'rgba(126,166,226,.2)'}));
+
+  // grid & ticks
+  var xt = [-1, 0, 1, 2, 3], xlab = ['0.1', '1', '10', '100', '1000'];
+  xt.forEach(function(v, i){
+    var xx = px(v);
+    svg.appendChild(svgEl('line', {x1:xx, y1:T, x2:xx, y2:T + PH, stroke:GRID, 'stroke-width':1}));
+    svg.appendChild(svgEl('text', {x:xx, y:T + PH + 20, 'text-anchor':'middle', 'font-size':12.5, fill:MUT, 'font-family':'Consolas, monospace'}, xlab[i]));
+    if (i < 4) for (var m = 2; m <= 9; m++) { var mx = px(v + Math.log10(m)); svg.appendChild(svgEl('line', {x1:mx, y1:T + PH, x2:mx, y2:T + PH + 4, stroke:'rgba(159,178,207,.6)', 'stroke-width':1})); }
+  });
+  var ylab = ['1e-9', '1e-8', '1e-7', '1e-6', '1e-5', '1e-4', '1e-3', '1e-2'];
+  for (var ly = LY0; ly <= LY1; ly++) {
+    var yy = py(ly);
+    svg.appendChild(svgEl('line', {x1:L, y1:yy, x2:L + PW, y2:yy, stroke:GRID, 'stroke-width':1}));
+    svg.appendChild(svgEl('text', {x:L - 10, y:yy + 4, 'text-anchor':'end', 'font-size':12, fill:MUT, 'font-family':'Consolas, monospace'}, ylab[ly - LY0]));
+  }
+  svg.appendChild(svgEl('text', {x:L + PW / 2, y:H - 9, 'text-anchor':'middle', 'font-size':13, fill:'#c7d6ee'}, '距離 X（km，對數刻度）'));
+  svg.appendChild(svgEl('text', {x:18, y:T + PH / 2, 'text-anchor':'middle', 'font-size':13, fill:'#c7d6ee', transform:'rotate(-90 18 ' + (T + PH / 2) + ')'}, 'PGV_h（m/s，對數刻度）'));
+
+  // curves ML 1..5
+  var colors = ['#6f86c9', '#4ea8ff', '#43d9c6', '#ffc857', '#ff7a8a'];
+  for (var k = 1; k <= 5; k++) {
+    var pts = [];
+    for (var s = 0; s <= 90; s++) {
+      var lx = LX0 + (LX1 - LX0) * s / 90;
+      var val = PGVA * lx + PGVC * k + PGVD;
+      if (val < LY0 - 0.2 || val > LY1 + 0.2) { if (pts.length > 1) svg.appendChild(svgEl('polyline', {points:pts.join(' '), fill:'none', stroke:colors[k - 1], 'stroke-width':2.2, 'stroke-dasharray':'7 5', opacity:0.9})); pts = []; continue; }
+      pts.push(px(lx).toFixed(1) + ',' + py(clamp(val, LY0, LY1)).toFixed(1));
+    }
+    if (pts.length > 1) svg.appendChild(svgEl('polyline', {points:pts.join(' '), fill:'none', stroke:colors[k - 1], 'stroke-width':2.2, 'stroke-dasharray':'7 5', opacity:0.9}));
+    // label near X = 0.15 km? put labels where value in domain: solve
+    var lxL = 2.35, lyL = PGVA * lxL + PGVC * k + PGVD;
+    if (lyL >= LY0 && lyL <= LY1) {
+      svg.appendChild(svgEl('text', {x:px(lxL) + 8, y:py(lyL) - 6, 'font-size':12, 'font-weight':700, fill:colors[k - 1], 'font-family':'Consolas, monospace'}, 'M_L ' + k));
+    }
+  }
+
+  // dynamic point
+  if (lp >= LY0 && lp <= LY1) {
+    var dx = px(logX), dy = py(lp);
+    svg.appendChild(svgEl('line', {x1:dx, y1:T + PH, x2:dx, y2:dy, stroke:'#fff', 'stroke-width':1, 'stroke-dasharray':'3 4', opacity:0.45}));
+    svg.appendChild(svgEl('line', {x1:L, y1:dy, x2:dx, y2:dy, stroke:'#fff', 'stroke-width':1, 'stroke-dasharray':'3 4', opacity:0.45}));
+    svg.appendChild(svgEl('circle', {cx:dx, cy:dy, r:15, fill:'rgba(255,200,87,.16)'}));
+    svg.appendChild(svgEl('circle', {cx:dx, cy:dy, r:7, fill:'#ffc857', stroke:'#06101f', 'stroke-width':2.5}));
+    var tw = 196, th = 30;
+    var tx = clamp(dx + 16, L + 6, L + PW - tw - 4), ty = clamp(dy - 42, T + 8, T + PH - th - 8);
+    if (dx > L + PW - 230) tx = clamp(dx - tw - 16, L + 6, L + PW - tw - 4);
+    svg.appendChild(svgEl('rect', {x:tx, y:ty, width:tw, height:th, rx:8, fill:'rgba(6,12,24,.94)', stroke:'rgba(255,200,87,.55)'}));
+    svg.appendChild(svgEl('text', {x:tx + 10, y:ty + 20, 'font-size':12.5, fill:'#ffe2a3', 'font-weight':700, 'font-family':'Consolas, monospace'}, 'PGV = ' + pgv.toExponential(2).replace('e-', 'e−') + ' m/s'));
+  } else {
+    var msg = lp < LY0 ? '目前 PGV 低於圖表下限（10⁻⁹ m/s）' : '目前 PGV 高於圖表上限（10⁻² m/s）';
+    svg.appendChild(svgEl('rect', {x:L + PW - 236, y:T + 10, width:226, height:28, rx:8, fill:'rgba(255,122,138,.16)', stroke:'rgba(255,122,138,.5)'}));
+    svg.appendChild(svgEl('text', {x:L + PW - 123, y:T + 29, 'text-anchor':'middle', 'font-size':12.5, fill:'#ffd3d9'}, msg + '（log₁₀ = ' + lp.toFixed(2) + '）'));
+  }
+}
+['pgvDist', 'pgvMl'].forEach(function(id){ on($('#' + id), 'input', drawPgv); });
+$$('.preset').forEach(function(b){
+  b.addEventListener('click', function(){
+    var x = parseFloat(b.getAttribute('data-x')), ml = parseFloat(b.getAttribute('data-ml'));
+    $('#pgvDist').value = Math.log10(x); $('#pgvMl').value = ml; drawPgv();
+  });
+});
+drawPgv();
+
+/* ---------- 翻譯：sciHtml 僅用於 PGV 輸出 ---------- */
+
+/* ---------- 零常彈簧試算 + 彈簧圖 ---------- */
+function drawSpring(xMm, m){
+  var svg = $('#springSvg'); if (!svg) return;
+  clearSvg(svg);
+  var W = 420, H = 214, cx = 210, top = 18;
+  var len = clamp(30 + xMm * 1.6, 40, 128);
+  var yMass = top + len;
+  // ceiling
+  svg.appendChild(svgEl('rect', {x:cx - 70, y:8, width:140, height:9, rx:4, fill:'#23385c'}));
+  for (var hx = cx - 58; hx <= cx + 58; hx += 16) svg.appendChild(svgEl('line', {x1:hx, y1:9, x2:hx + 8, y2:17, stroke:'#4e6b97', 'stroke-width':2}));
+  // spring zigzag
+  var coils = 9, pts = [[cx, top]], yy0 = top + 5, step = (len - 12) / (coils * 2);
+  for (var i = 0; i < coils * 2; i++) { var yy = yy0 + step * i + step / 2; pts.push([cx + (i % 2 === 0 ? 30 : -30), yy]); }
+  pts.push([cx, yMass - 2]);
+  svg.appendChild(svgEl('polyline', {points:pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '), fill:'none', stroke:'#43d9c6', 'stroke-width':3.2, 'stroke-linejoin':'round', 'stroke-linecap':'round'}));
+  // mass
+  svg.appendChild(svgEl('rect', {x:cx - 44, y:yMass, width:88, height:40, rx:9, fill:'#1a3260', stroke:'#6fc3ff', 'stroke-width':2}));
+  svg.appendChild(svgEl('text', {x:cx, y:yMass + 25, 'text-anchor':'middle', 'font-size':13, fill:'#e9f0fb', 'font-family':'Consolas, monospace'}, 'm = ' + m.toFixed(3) + ' kg'));
+  // dimension line (right)
+  var dx = cx + 92;
+  svg.appendChild(svgEl('line', {x1:dx, y1:top, x2:dx, y2:yMass, stroke:'#ffc857', 'stroke-width':1.4}));
+  svg.appendChild(svgEl('line', {x1:dx - 6, y1:top, x2:dx + 6, y2:top, stroke:'#ffc857', 'stroke-width':1.4}));
+  svg.appendChild(svgEl('line', {x1:dx - 6, y1:yMass, x2:dx + 6, y2:yMass, stroke:'#ffc857', 'stroke-width':1.4}));
+  svg.appendChild(svgEl('text', {x:dx + 10, y:(top + yMass) / 2 + 4, 'font-size':12.5, fill:'#ffd98a', 'font-family':'Consolas, monospace'}, 'x = ' + xMm.toFixed(1) + ' mm'));
+  svg.appendChild(svgEl('text', {x:cx - 84, y:(top + yMass) / 2 + 4, 'text-anchor':'end', 'font-size':12, fill:'#9fb2cf'}, 'F = mg'));
+  svg.appendChild(svgEl('text', {x:cx - 84, y:(top + yMass) / 2 + 22, 'text-anchor':'end', 'font-size':12, fill:'#9fb2cf', 'font-family':'Consolas, monospace'}, '= kx'));
+  if (xMm * 1.6 + 30 > 128) svg.appendChild(svgEl('text', {x:cx + 84, y:yMass - 4, 'text-anchor':'end', 'font-size':11, fill:'#ff9eab'}, '（圖已達最大長度，數值為實際計算）'));
+}
+function runSpring(){
+  var m = Math.max(0.0001, num($('#sM'), 0.1)), k = Math.max(0.01, num($('#sK'), 20)), dgU = Math.max(0, num($('#sDg'), 1));
+  var F = m * GRAV_G0, xm = F / k;
+  var dxPer = m * (dgU * 1e-8) / k;                 // m per Δg
+  var resUg = (k * 1e-9 / m) / 1e-8;                // μGal corresponding to 1 nm
+  $('#sOutF').textContent = F.toFixed(3) + ' N';
+  $('#sOutX').textContent = (xm * 1000).toFixed(2) + ' mm';
+  $('#sOutDx').textContent = (dxPer * 1e9).toPrecision(3) + ' nm';
+  $('#sOutRes').textContent = resUg.toFixed(resUg >= 10 ? 1 : 2) + ' μGal';
+  drawSpring(xm * 1000, m);
+}
+['sM', 'sK', 'sDg'].forEach(function(id){ on($('#' + id), 'input', runSpring); });
+runSpring();
+
+/* ============ 7. 琉球弧 3D 示意（Canvas，程序化地形，非真實 DEM） ============ */
+(function initStl(){
+  var cv = $('#stlCanvas'); if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var NX = 48, NY = 34;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var spinBox = $('#stlSpin'), exagInput = $('#stlExag'), exagOut = $('#stlExagOut');
+  var st = { yaw:-0.62, pitch:0.96, exag:6, spin: !reduceMotion, drag:false, lx:0, ly:0, visible:false, raf:0 };
+  if (reduceMotion && spinBox) spinBox.checked = false;
+
+  function arcPoint(t){
+    return [0.10 + 0.82 * t, 0.90 - 0.80 * t + 0.045 * Math.sin(Math.PI * t)];
+  }
+  var ARC = [];
+  for (var a = 0; a <= 40; a++) ARC.push(arcPoint(a / 40));
+  // 島嶼位置（沿弧 t、高度 km、寬度）
+  var BUMPS = [[0.08, 1.15, 0.045], [0.26, 1.55, 0.05], [0.45, 1.05, 0.042], [0.63, 1.75, 0.052], [0.80, 1.35, 0.046], [0.93, 0.85, 0.04]];
+
+  function terrain(u, v){
+    var best = 1e9, bi = 0;
+    for (var i = 0; i < ARC.length; i++) {
+      var dx0 = u - ARC[i][0], dy0 = v - ARC[i][1], dd = dx0 * dx0 + dy0 * dy0;
+      if (dd < best) { best = dd; bi = i; }
+    }
+    var t = bi / 40, p = ARC[bi];
+    var p0 = ARC[Math.max(0, bi - 1)], p1 = ARC[Math.min(40, bi + 1)];
+    var tx = p1[0] - p0[0], ty = p1[1] - p0[1], tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+    var nx = -ty, ny = tx;                       // 指向島弧東南側（海溝側）
+    var d = (u - p[0]) * nx + (v - p[1]) * ny;
+    var env = Math.pow(Math.sin(Math.PI * clamp(t, 0, 1)), 0.55);
+    var ridge = 0;
+    for (var b = 0; b < BUMPS.length; b++) {
+      var dt = (t - BUMPS[b][0]) / (BUMPS[b][2] * 1.55);
+      ridge += BUMPS[b][1] * Math.exp(-dt * dt);
+    }
+    var e = -2.15;
+    e += 2.55 * env * Math.exp(-Math.pow((d + 0.01) / 0.08, 2));            // 島弧基座
+    e += ridge * Math.exp(-Math.pow(d / 0.048, 2));                         // 島嶼
+    var tq = clamp((d - 0.09) / 0.44, 0, 1);
+    e -= 5.7 * Math.pow(Math.sin(Math.PI * tq), 1.15) * Math.exp(-Math.pow((d - 0.28) / 0.15, 2)); // 海溝
+    e -= 0.85 * env * Math.exp(-Math.pow((d + 0.19) / 0.07, 2));            // 沖繩海槽
+    e += 1.55 * Math.exp(-Math.pow((d + 0.46) / 0.20, 2)) * (0.45 + 0.55 * (1 - env));             // 陸棚
+    e += 0.20 * Math.sin(u * 46 + v * 27) * Math.cos(v * 39 - u * 19) + 0.10 * Math.sin(u * 83 - v * 61);
+    return clamp(e, -7.4, 6.5);
+  }
+
+  // 預先算好正規化高度（0..1）與顏色索引基準
+  var HEIGHT = [], EMIN = 1e9, EMAX = -1e9;
+  for (var i = 0; i < NY; i++) {
+    HEIGHT.push([]);
+    for (var j = 0; j < NX; j++) {
+      var e = terrain(j / (NX - 1), i / (NY - 1));
+      HEIGHT[i].push(e);
+      if (e < EMIN) EMIN = e; if (e > EMAX) EMAX = e;
+    }
+  }
+  var STOPS = [
+    [-7.4, [4, 16, 43]], [-5.6, [9, 30, 76]], [-4.0, [16, 50, 112]], [-2.8, [24, 76, 148]],
+    [-1.2, [38, 104, 172]], [-0.25, [58, 132, 190]], [0.03, [222, 203, 146]], [0.42, [82, 150, 96]],
+    [1.3, [64, 134, 78]], [2.6, [124, 146, 72]], [3.9, [164, 136, 94]], [5.2, [206, 190, 166]], [6.5, [244, 247, 252]]
+  ];
+  function ramp(e){
+    var s0 = STOPS[0], s1 = STOPS[STOPS.length - 1];
+    if (e <= s0[0]) return s0[1].slice();
+    if (e >= s1[0]) return s1[1].slice();
+    for (var i = 1; i < STOPS.length; i++) {
+      if (e <= STOPS[i][0]) {
+        var a0 = STOPS[i - 1], a1 = STOPS[i], f = (e - a0[0]) / (a1[0] - a0[0]);
+        return [a0[1][0] + (a1[1][0] - a0[1][0]) * f, a0[1][1] + (a1[1][1] - a0[1][1]) * f, a0[1][2] + (a1[1][2] - a0[1][2]) * f];
+      }
+    }
+    return s1[1].slice();
+  }
+  function colorOf(e, shade){
+    var c = ramp(e);
+    var r = clamp(c[0] * shade, 0, 255) | 0, g = clamp(c[1] * shade, 0, 255) | 0, b = clamp(c[2] * shade, 0, 255) | 0;
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+
+  function draw(){
+    var w = cv.clientWidth, h = cv.clientHeight; if (w < 10 || h < 10) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var bg = ctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+    bg.addColorStop(0, '#12305a'); bg.addColorStop(0.55, '#071226'); bg.addColorStop(1, '#03070f');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    var S = Math.min(w * 0.78, h * 1.70);
+    var cx = w * 0.5, cy = h * 0.60;
+    var cosY = Math.cos(st.yaw), sinY = Math.sin(st.yaw), sinP = Math.sin(st.pitch), cosP = Math.cos(st.pitch);
+    var zScale = 0.0086 * st.exag;
+    var PX = [], PY = [], YR = [];
+    for (var i = 0; i < NY; i++) {
+      PX.push([]); PY.push([]); YR.push([]);
+      for (var j = 0; j < NX; j++) {
+        var xm = (j / (NX - 1) - 0.5) * 1.12, ym = (i / (NY - 1) - 0.5) * 0.90;
+        var z = HEIGHT[i][j] * zScale;
+        var xr = xm * cosY - ym * sinY, yr = xm * sinY + ym * cosY;
+        PX[i].push(cx + xr * S);
+        PY[i].push(cy + yr * S * sinP - z * S * cosP);
+        YR[i].push(yr);
+      }
+    }
+    // 光線方向（世界座標，配合旋轉）
+    var lx0 = -0.48, ly0 = -0.58, lz0 = 0.66;
+    var lxr = lx0 * cosY - ly0 * sinY, lyr = lx0 * sinY + ly0 * cosY;
+    var ln = Math.hypot(lxr, lyr, lz0) || 1; lxr /= ln; lyr /= ln; lz0 /= ln;
+
+    var cells = [];
+    for (var i2 = 0; i2 < NY - 1; i2++) {
+      for (var j2 = 0; j2 < NX - 1; j2++) {
+        var e = HEIGHT[i2][j2];
+        var gx = (HEIGHT[i2][j2 + 1] - e) * 64 * (st.exag / 6);
+        var gy = (HEIGHT[i2 + 1][j2] - e) * 48 * (st.exag / 6);
+        var nlen = Math.hypot(-gx, -gy, 1);
+        var dot = (-gx * lxr + (-gy) * lyr + 1 * lz0) / nlen;
+        var shade = 0.62 + 0.52 * Math.max(0, dot);
+        var depth = (YR[i2][j2] + YR[i2 + 1][j2 + 1] + YR[i2][j2 + 1] + YR[i2 + 1][j2]) / 4;
+        cells.push({ d: depth, i: i2, j: j2, fill: colorOf(e, shade) });
+      }
+    }
+    cells.sort(function(a, b){ return b.d - a.d; });
+    // 底部陰影
+    ctx.save();
+    ctx.globalAlpha = 0.35; ctx.fillStyle = '#01040b';
+    ctx.beginPath(); ctx.ellipse(cx, cy + S * 0.44, S * 0.62, S * 0.14, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    for (var c = 0; c < cells.length; c++) {
+      var q = cells[c], i3 = q.i, j3 = q.j;
+      ctx.beginPath();
+      ctx.moveTo(PX[i3][j3], PY[i3][j3]);
+      ctx.lineTo(PX[i3][j3 + 1], PY[i3][j3 + 1]);
+      ctx.lineTo(PX[i3 + 1][j3 + 1], PY[i3 + 1][j3 + 1]);
+      ctx.lineTo(PX[i3 + 1][j3], PY[i3 + 1][j3]);
+      ctx.closePath();
+      ctx.fillStyle = q.fill; ctx.fill();
+      ctx.strokeStyle = q.fill; ctx.lineWidth = 0.8; ctx.stroke();
+    }
+  }
+
+  function loop(){
+    st.raf = 0;
+    if (!st.visible) return;
+    if (st.spin && !st.drag) { st.yaw += 0.0038; draw(); }
+    st.raf = requestAnimationFrame(loop);
+  }
+  function start(){ if (!st.raf && st.visible) st.raf = requestAnimationFrame(loop); }
+  function wake(){ st.visible = true; draw(); start(); }
+
+  // 控制
+  on(exagInput, 'input', function(){ st.exag = parseFloat(exagInput.value) || 6; if (exagOut) exagOut.textContent = st.exag.toFixed(1) + '×'; draw(); });
+  on(spinBox, 'change', function(){ st.spin = spinBox.checked; if (st.spin) start(); });
+  on($('#stlReset'), 'click', function(){ st.yaw = -0.62; st.pitch = 0.96; draw(); });
+
+  // 拖曳旋轉
+  cv.addEventListener('pointerdown', function(ev){ st.drag = true; st.lx = ev.clientX; st.ly = ev.clientY; try { cv.setPointerCapture(ev.pointerId); } catch (e) {} });
+  cv.addEventListener('pointermove', function(ev){
+    if (!st.drag) return;
+    var dx = ev.clientX - st.lx, dy = ev.clientY - st.ly; st.lx = ev.clientX; st.ly = ev.clientY;
+    st.yaw += dx * 0.008; st.pitch = clamp(st.pitch + dy * 0.004, 0.55, 1.32); draw();
+  });
+  function endDrag(){ st.drag = false; }
+  cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener('resize', function(){ draw(); });
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) wake(); else st.visible = false; });
+    }, {threshold: 0.05});
+    vio.observe(cv);
+  } else { wake(); }
+  draw();
+})();
+
+/* ============ 8. 作業與成績 ============ */
+var ASSIGNMENTS = [
+  { no:1,  name:'作業1-製作地球物理課程介紹網頁', short:'課程介紹網頁', due:'09/23', w:5, score:90 },
+  { no:2,  name:'作業2-Pygmt繪製地圖', short:'PyGMT 地圖', due:'09/30', w:5, score:93 },
+  { no:3,  name:'作業3-繳交作業1的AI對話紀錄', short:'AI 對話紀錄', due:'10/07', w:3, score:95 },
+  { no:4,  name:'作業4-板塊構造學說學習單', short:'板塊構造學習單', due:'10/07', w:3, score:90 },
+  { no:5,  name:'作業5-製作3D列印所需STL檔案', short:'琉球 STL', due:'10/14', w:5, score:92 },
+  { no:6,  name:'作業6-折射震測實驗心得報告', short:'折射震測網頁', due:'10/21', w:5, score:98 },
+  { no:7,  name:'作業8-重力探勘概念', short:'重力探勘概念', due:'11/25', w:5, score:90 },
+  { no:8,  name:'作業9-梁文宗老師演講心得', short:'爆炸地震學', due:'11/25', w:3, score:95 },
+  { no:9,  name:'作業7-重力探勘計算', short:'重力探勘計算', due:'12/02', w:5, score:93 },
+  { no:10, name:'作業10-王禹翔老師演講心得報告', short:'王禹翔演講心得', due:'12/02', w:3, score:93 },
+  { no:11, name:'作業11-1202重力量測實驗紀錄', short:'重力量測紀錄', due:'12/16', w:3, score:93 },
+  { no:12, name:'作業12-1202重力測勘實驗心得與資料處理', short:'重力測勘實驗', due:'12/23', w:5, score:null, status:'待評分' },
+  { no:13, name:'作業14-期末口頭報告', short:'期末口頭報告', due:'12/23', w:20, score:null, status:'未評分' },
+  { no:14, name:'口頭報告1-作業1報告', short:'口頭報告1', due:'12/30', w:5, score:null, status:'不開放' },
+  { no:15, name:'作業13-羅祐宗老師演講心得-與老師給的作業1', short:'羅祐宗心得＋作業1', due:'12/30', w:3, score:null, status:'待評分' }
+];
+(function renderGrades(){
+  var graded = ASSIGNMENTS.filter(function(a){ return a.score !== null; });
+  var wSum = graded.reduce(function(s, a){ return s + a.w; }, 0);
+  var pts = graded.reduce(function(s, a){ return s + a.w * a.score; }, 0);
+  var avg = pts / wSum;
+  var best = graded.slice().sort(function(a, b){ return b.score - a.score; })[0];
+  var totalW = ASSIGNMENTS.reduce(function(s, a){ return s + a.w; }, 0);
+  var el;
+  if ((el = $('#stAvg'))) el.textContent = avg.toFixed(2);
+  if ((el = $('#stCount'))) el.textContent = graded.length + ' / ' + ASSIGNMENTS.length;
+  if ((el = $('#stBest'))) el.textContent = best.score + ' 分';
+
+  var bars = $('#scoreBars');
+  if (bars) {
+    var html = graded.map(function(a){
+      return '<div class="bar-row" title="' + a.name + '（權重 ' + a.w + '%）"><span class="nm">' + a.short + '</span>' +
+        '<div class="bar-tr"><div class="bar-fl" style="width:' + a.score + '%"></div></div>' +
+        '<span class="sc">' + a.score + '</span></div>';
+    }).join('');
+    html += ASSIGNMENTS.filter(function(a){ return a.score === null; }).map(function(a){
+      return '<div class="bar-row pending" title="' + a.name + '（權重 ' + a.w + '%）"><span class="nm">' + a.short + '</span>' +
+        '<div class="bar-tr"></div><span class="sc">' + a.status + '</span></div>';
+    }).join('');
+    bars.innerHTML = html;
+  }
+  var tb = $('#gradeBody');
+  if (tb) {
+    tb.innerHTML = ASSIGNMENTS.map(function(a){
+      var status = a.score !== null ? '<span class="tag t-lab">已評分</span>' : (a.status === '不開放' ? '<span class="tag">不開放</span>' : '<span class="tag t-talk">' + a.status + '</span>');
+      var sc = a.score !== null ? String(a.score) : '—';
+      return '<tr' + (a.score === null ? ' class="hl"' : '') + '><td class="mono">' + a.no + '</td><td>' + a.name + '</td><td class="mono">' + a.due + '</td><td class="r mono">' + a.w + '%</td><td class="r mono"><b>' + sc + '</b></td><td>' + status + '</td></tr>';
+    }).join('');
+  }
+  if ((el = $('#weightNote'))) el.textContent = '15 項作業權重合計 ' + totalW + '%';
+})();
+
+/* ============ 9. 報告模式（逐段全螢幕、鍵盤翻頁） ============ */
+var slides = $$('.slide-sec');
+var presenting = false, curSlide = 0;
+var hud = $('#hud'), hudTitle = $('#hudTitle');
+function updateHud(){
+  if (!hudTitle) return;
+  var s = slides[curSlide];
+  hudTitle.textContent = ('0' + (curSlide + 1)).slice(-2) + ' / ' + ('0' + slides.length).slice(-2) + ' · ' + (s ? s.getAttribute('data-title') : '');
+}
+function syncHud(){
+  if (!presenting) return;
+  var mid = window.innerHeight * 0.42, found = curSlide;
+  slides.forEach(function(s, i){ if (s.getBoundingClientRect().top <= mid) found = i; });
+  if (found !== curSlide) { curSlide = found; updateHud(); }
+}
+function goSlide(i){
+  curSlide = clamp(i, 0, slides.length - 1);
+  slides[curSlide].scrollIntoView({behavior:'smooth', block:'start'});
+  updateHud();
+}
+function enterPresent(){
+  if (!slides.length) return;
+  presenting = true;
+  document.body.classList.add('presenting');
+  // 找出目前最接近的段落
+  var mid = window.innerHeight * 0.42, found = 0;
+  slides.forEach(function(s, i){ if (s.getBoundingClientRect().top <= mid) found = i; });
+  curSlide = found; updateHud();
+  if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+    try { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function(){}); } catch (e) {}
+  }
+  setTimeout(function(){ slides[curSlide].scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+}
+function exitPresent(){
+  presenting = false;
+  document.body.classList.remove('presenting');
+  if (document.fullscreenElement && document.exitFullscreen) { try { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
+}
+on($('#presentBtn'), 'click', enterPresent);
+on($('#hudExit'), 'click', exitPresent);
+on($('#hudPrev'), 'click', function(){ goSlide(curSlide - 1); });
+on($('#hudNext'), 'click', function(){ goSlide(curSlide + 1); });
+document.addEventListener('fullscreenchange', function(){
+  if (!document.fullscreenElement && presenting) { presenting = false; document.body.classList.remove('presenting'); }
+});
+document.addEventListener('keydown', function(e){
+  if (!presenting) return;
+  var tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goSlide(curSlide + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goSlide(curSlide - 1); }
+  else if (e.key === ' ' || e.key === 'Spacebar') { if (tag !== 'button' && tag !== 'a') { e.preventDefault(); goSlide(curSlide + (e.shiftKey ? -1 : 1)); } }
+  else if (e.key === 'Escape') { exitPresent(); }
+  else if (e.key === 'f' || e.key === 'F') {
+    e.preventDefault();
+    if (!document.fullscreenElement) { try { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function(){}); } catch (err) {} }
+    else if (document.exitFullscreen) { try { var q = document.exitFullscreen(); if (q && q.catch) q.catch(function(){}); } catch (err2) {} }
+  } else if (e.key === 'Home') { e.preventDefault(); goSlide(0); }
+  else if (e.key === 'End') { e.preventDefault(); goSlide(slides.length - 1); }
+});
+
+/* init */
+onScroll();
+window.addEventListener('load', function(){ onScroll(); });
+})();
+</script>
+</body>
+</html>
